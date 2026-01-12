@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 
 export function Footer() {
   return (
@@ -8,9 +9,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-accent flex items-center justify-center">
-                <span className="text-accent-foreground font-serif font-bold text-xl">S</span>
-              </div>
+              <img src={logoImg} alt="SKSVS Logo" className="w-14 h-14 object-contain bg-white rounded-full p-1" />
               <div>
                 <h3 className="font-serif text-xl font-semibold">SKSVS</h3>
                 <p className="text-sm opacity-80">Community Portal</p>

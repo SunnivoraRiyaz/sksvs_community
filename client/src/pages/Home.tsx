@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Users, MapPin, Briefcase, Award, ArrowRight, Megaphone, FileText, Phone } from "lucide-react";
+import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 
 const stats = [
   { icon: Users, value: "2,500+", label: "Professionals" },
@@ -49,14 +50,11 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/10" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              Welcome to Our Community
-            </div>
+            <img src={logoImg} alt="SKSVS Logo" className="w-28 h-28 sm:w-36 sm:h-36 object-contain mx-auto mb-6" />
             
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
               Samast Kathiyawad<br />
-              <span className="text-gradient">Sunnivora Samaj</span>
+              <span className="text-gradient">Sunni Vora Samaj</span>
             </h1>
             
             <p className="text-lg lg:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">

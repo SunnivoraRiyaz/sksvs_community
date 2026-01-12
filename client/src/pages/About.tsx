@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, BookOpen, Stethoscope, HandHeart, Scale, Eye } from "lucide-react";
+import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 
 const values = [
   { icon: Heart, title: "Unity", desc: "Strength through togetherness and mutual respect" },
@@ -75,9 +76,7 @@ export default function About() {
             <div className="relative">
               <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-primary/20 via-accent/10 to-primary/5 flex items-center justify-center">
                 <div className="text-center p-8">
-                  <div className="w-24 h-24 rounded-full bg-primary flex items-center justify-center mx-auto mb-4">
-                    <span className="text-white font-serif font-bold text-4xl">S</span>
-                  </div>
+                  <img src={logoImg} alt="SKSVS Logo" className="w-32 h-32 object-contain mx-auto mb-4" />
                   <h3 className="font-serif text-2xl font-bold text-foreground">Since 1975</h3>
                   <p className="text-muted-foreground">Serving Our Community</p>
                 </div>

@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import { Menu, X, Users, Home, Info, UserCircle, Megaphone, FileText, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 
 const navLinks = [
   { href: "/", label: "Home", icon: Home },
@@ -23,9 +24,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Link href="/" data-testid="link-home-logo">
             <div className="flex items-center gap-3 cursor-pointer">
-              <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-primary flex items-center justify-center">
-                <span className="text-white font-serif font-bold text-lg lg:text-xl">S</span>
-              </div>
+              <img src={logoImg} alt="SKSVS Logo" className="w-12 h-12 lg:w-14 lg:h-14 object-contain" />
               <div className="hidden sm:block">
                 <h1 className="font-serif text-lg lg:text-xl font-semibold text-primary leading-tight">SKSVS</h1>
                 <p className="text-xs text-muted-foreground">Community Portal</p>
