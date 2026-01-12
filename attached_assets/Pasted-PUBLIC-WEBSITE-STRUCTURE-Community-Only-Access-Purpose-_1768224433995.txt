@@ -1,0 +1,145 @@
+PUBLIC WEBSITE STRUCTURE (Community-Only Access)
+🔹 Purpose of Public Website:
+🔸Showcase community identity
+🔸Provide a searchable expert directory
+🔸Share announcements, meetings & circulars
+🔸Maintain trust & transparency
+
+PAGE 1: Home
+
+🔹Objective: Orientation + Trust
+✚ Content:
+➡️ Community name & logo (Samast Kathiyawad Sunnivora Samaj)
+➡️ Short intro (2–3 lines)
+➡️ Community vision & objective
+
+🔘 Quick links & shortcuts:
+➡️ Community Experts Directory
+➡️ Announcements
+➡️ Meeting Reports
+➡️ Highlight counters
+➡️ Total professionals
+➡️ Cities covered
+➡️ Social Media Platforms
+➡️ Expertise categories
+
+PAGE 2: About Samast Kathiyawad Sunnivora Samaj
+
+🔹Objective: Identity & foundation
+✚ Content:
+➡️ History of the community
+➡️ Purpose of forming SKSVS
+➡️ Core values & principles
+➡️ Geographical presence
+➡️ Community contribution areas/motives (Education, Healthcare, Moral Support, Rectification & Settlement)
+➡️ Future vision
+
+PAGE 3: Community Leadership (Single Page)
+🔹Objective: Governance transparency
+✚ Content:
+
+🔘 Roles Displayed:
+🔶 President
+🔶 Vice-President
+🔶 Secretary
+🔶 Treasurer
+🔶 Coordinators
+🔶 Violators
+
+🔘 Each profile shows:
+🖼️ Photo
+💳 Name
+🪑 Designation
+💬 Short description & quotes
+
+Please display a Role/profile card for each designation
+
+PAGE 4: Community Experts Directory /Profiles
+⭐ (The Core Page)
+🔹Objective: Help community members find the right person
+✚ Content:
+
+🔘Available filters:
+⏩ Expertise Category (Medical, Legal, Educational, Business, IT, Social)
+⏩ Education
+⏩ Profession
+⏩ City / Area
+⏩ Blood Group
+⏩ Gender
+
+Please create a static drop-down filter for each above mentioned filed
+
+🔘 Profile Card Contains:
+
+✳️ Personal Details Section:
+🟦 Full Name
+🟦 Identity (optional)
+🟦 Gender
+🟦 Marital Status
+🟦 City
+🟦 Contact No.
+🟦 E-Mail
+🟦 Blood Group
+🟦 Current & Permanent Address
+
+✳️ Education & Qualifications Section:
+🟧 Highest Qualification/Degree
+🟧 Pass Out Year
+🟧 School/Institute/College
+University
+
+✳️ Occupation/Profession Section:
+🟥 Job/Occupation/Profession
+🟥 Role/Designation
+🟥 Company/Business Details
+
+✳️ Expertise Details Section:
+🟨 Area of Expertise
+🟨 Detailed Description
+🟨 Contact Situation
+🟨 Contact Timings
+🟨 Contact Source
+🟨 Additional Notes
+
+Please make at least 4 profile cards of the different persons by containing information of all the above-mentioned four sections: Personal Details Section, Education & Qualifications Section, Occupation/Profession Section, Expertise Details Section.
+
+PAGE 5: Announcements & Circulars
+🔹Objective: Routine communication
+✚ Content:
+
+➡️ Community announcements
+➡️ Circular notices
+➡️ Event invitations
+➡️ Downloadable PDFs/Images
+
+🔘 Layout:
+➡️ Title
+➡️ Date
+➡️ Short description
+➡️ Attachment (if any)
+
+Please create a demo according to the above-mentioned information
+
+PAGE 6: Meeting Reports
+🔹Objective: Documentation & transparency
+✚ Content:
+
+🔘 Each Report Includes:
+➡️ Meeting title
+➡️ Date & venue
+➡️ Agenda
+➡️ Summary
+➡️ Decisions taken
+➡️ Download Attachments(Images/ PDF)
+
+Please create a demo according to the above-mentioned information
+
+PAGE 7: Contact & Enquiries
+🔹Objective: Central communication point
+✚ Content:
+➡️ Official community email
+➡️ Phone (official dedicated person)
+➡️ Enquiry/Feedback form (sent to admin panel)
+➡️ Developers Profile
+
+Please create a demo according to the above-mentioned information
