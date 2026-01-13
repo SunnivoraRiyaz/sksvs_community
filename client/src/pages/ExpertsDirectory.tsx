@@ -181,7 +181,7 @@ const experts: Expert[] = [
 ];
 
 const categories = ["All", "Medical", "Legal", "Management", "Educational", "Business", "IT", "Religious", "Social Service"];
-const cities = ["All", "Jetpur", "Mangrol", "Junagadh", "Veraval", "Una", "Diu", "Delvada", "Others"];
+const cities = ["All", "Jetpur", "Mangrol", "Junagadh", "Veraval", "Una", "Diu", "Delwada", "Patan", "Others"];
 const bloodGroups = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const genders = ["All", "Male", "Female"];
 
