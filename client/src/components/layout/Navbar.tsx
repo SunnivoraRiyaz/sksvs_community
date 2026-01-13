@@ -1,22 +1,24 @@
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
-import { Menu, X, Users, Home, Info, UserCircle, Megaphone, FileText, Phone } from "lucide-react";
+import { Menu, X, Users, Home, Info, UserCircle, Megaphone, FileText, Phone, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
+import { useLanguage } from "@/lib/language";
 
 const navLinks = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/about", label: "About", icon: Info },
-  { href: "/leadership", label: "Leadership", icon: UserCircle },
-  { href: "/experts", label: "Experts Directory", icon: Users },
-  { href: "/announcements", label: "Announcements", icon: Megaphone },
-  { href: "/meetings", label: "Meeting Reports", icon: FileText },
-  { href: "/contact", label: "Contact", icon: Phone },
+  { href: "/", label: "Home", guLabel: "હોમ", icon: Home },
+  { href: "/about", label: "About", guLabel: "અમારા વિશે", icon: Info },
+  { href: "/leadership", label: "Leadership", guLabel: "નેતૃત્વ", icon: UserCircle },
+  { href: "/experts", label: "Experts Directory", guLabel: "નિષ્ણાતોની ડિરેક્ટરી", icon: Users },
+  { href: "/announcements", label: "Announcements", guLabel: "જાહેરાતો", icon: Megaphone },
+  { href: "/meetings", label: "Meeting Reports", guLabel: "મીટિંગ રિપોર્ટ્સ", icon: FileText },
+  { href: "/contact", label: "Contact", guLabel: "સંપર્ક", icon: Phone },
 ];
 
 export function Navbar() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border shadow-sm">
@@ -27,37 +29,59 @@ export function Navbar() {
               <img src={logoImg} alt="SKSVS Logo" className="w-12 h-12 lg:w-14 lg:h-14 object-contain" />
               <div className="hidden sm:block">
                 <h1 className="font-serif text-lg lg:text-xl font-semibold text-primary leading-tight">SKSVS</h1>
-                <p className="text-xs text-muted-foreground">Community Portal</p>
+                <p className="text-xs text-muted-foreground">{t("Community Portal", "સમુદાય પોર્ટલ")}</p>
               </div>
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <span
-                  data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
-                    location === link.href
-                      ? "bg-primary/10 text-primary"
-                      : "text-foreground/70 hover:text-foreground hover:bg-muted"
-                  }`}
-                >
-                  {link.label}
-                </span>
-              </Link>
-            ))}
-          </nav>
+          <div className="hidden lg:flex items-center gap-4">
+            <nav className="flex items-center gap-1">
+              {navLinks.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  <span
+                    data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                      location === link.href
+                        ? "bg-primary/10 text-primary"
+                        : "text-foreground/70 hover:text-foreground hover:bg-muted"
+                    }`}
+                  >
+                    {t(link.label, link.guLabel)}
+                  </span>
+                </Link>
+              ))}
+            </nav>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden"
-            onClick={() => setIsOpen(!isOpen)}
-            data-testid="button-mobile-menu"
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setLanguage(language === 'en' ? 'gu' : 'en')}
+              className="gap-2"
+              data-testid="button-language-toggle"
+            >
+              <Languages className="h-4 w-4" />
+              {language === 'en' ? 'ગુજરાતી' : 'English'}
+            </Button>
+          </div>
+
+          <div className="flex items-center gap-2 lg:hidden">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setLanguage(language === 'en' ? 'gu' : 'en')}
+              data-testid="button-language-toggle-mobile"
+            >
+              {language === 'en' ? 'ગુ' : 'EN'}
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsOpen(!isOpen)}
+              data-testid="button-mobile-menu"
+            >
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
         </div>
 
         {isOpen && (
@@ -77,7 +101,7 @@ export function Navbar() {
                       }`}
                     >
                       <Icon className="h-5 w-5" />
-                      {link.label}
+                      {t(link.label, link.guLabel)}
                     </span>
                   </Link>
                 );
