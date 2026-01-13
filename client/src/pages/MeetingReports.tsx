@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Calendar, MapPin, Download, FileText, CheckCircle, Target } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 
 interface MeetingReport {
   id: string;
@@ -99,17 +100,22 @@ const meetings: MeetingReport[] = [
 ];
 
 export default function MeetingReports() {
+  const { t } = useLanguage();
   return (
     <Layout>
-      <section className="relative pattern-bg">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary dark:bg-black z-0" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-accent/20 z-10" />
+        <div className="absolute inset-0 pattern-bg opacity-10 z-20" />
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 z-30">
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="font-serif text-4xl lg:text-5xl font-bold text-foreground mb-6">
-              Meeting Reports
+            <h1 className="font-serif text-4xl lg:text-6xl font-bold text-white mb-6">
+              {t("Meeting Reports", "મીટિંગ રિપોર્ટ્સ")}
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Documented records of community meetings, decisions, and action items for transparency and accountability.
+            <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full shadow-lg" />
+            <p className="text-xl text-white/90 leading-relaxed">
+              {t("Documented records of community meetings, decisions, and action items for transparency and accountability.", "પારદર્શિતા અને જવાબદારી માટે સમુદાયની બેઠકો, નિર્ણયો અને એક્શન આઇટમ્સના દસ્તાવેજી રેકોર્ડ્સ.")}
             </p>
           </div>
         </div>

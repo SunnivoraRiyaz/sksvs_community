@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Mail, Phone, MapPin, Clock, Send, Code, Github, Linkedin, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/lib/language";
 
 const contactInfo = [
   {
@@ -55,6 +56,7 @@ const developers = [
 
 export default function Contact() {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -74,15 +76,19 @@ export default function Contact() {
 
   return (
     <Layout>
-      <section className="relative pattern-bg">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary dark:bg-black z-0" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-accent/20 z-10" />
+        <div className="absolute inset-0 pattern-bg opacity-10 z-20" />
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 z-30">
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="font-serif text-4xl lg:text-5xl font-bold text-foreground mb-6">
-              Contact & Enquiries
+            <h1 className="font-serif text-4xl lg:text-6xl font-bold text-white mb-6">
+              {t("Contact & Enquiries", "સંપર્ક અને પૂછપરછ")}
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Have questions or feedback? We'd love to hear from you. Reach out through any of the channels below.
+            <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full shadow-lg" />
+            <p className="text-xl text-white/90 leading-relaxed">
+              {t("Have questions or feedback? We'd love to hear from you. Reach out through any of the channels below.", "પ્રશ્નો અથવા પ્રતિસાદ છે? અમને તમારી પાસેથી સાંભળવું ગમશે. નીચેના કોઈપણ ચેનલ દ્વારા સંપર્ક કરો.")}
             </p>
           </div>
         </div>

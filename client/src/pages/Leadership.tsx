@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Quote } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 
 interface LeaderProfile {
   name: string;
@@ -113,17 +114,22 @@ function LeaderCard({ leader, index }: { leader: LeaderProfile; index: number })
 }
 
 export default function Leadership() {
+  const { t } = useLanguage();
   return (
     <Layout>
-      <section className="relative pattern-bg">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary dark:bg-black z-0" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-accent/20 z-10" />
+        <div className="absolute inset-0 pattern-bg opacity-10 z-20" />
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 z-30">
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="font-serif text-4xl lg:text-5xl font-bold text-foreground mb-6">
-              Community Leadership
+            <h1 className="font-serif text-4xl lg:text-6xl font-bold text-white mb-6">
+              {t("Community Leadership", "સમુદાય નેતૃત્વ")}
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Meet the dedicated individuals who guide our community with wisdom, integrity, and a vision for collective prosperity.
+            <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full shadow-lg" />
+            <p className="text-xl text-white/90 leading-relaxed">
+              {t("Meet the dedicated individuals who guide our community with wisdom, integrity, and a vision for collective prosperity.", "સમજદાર, પ્રામાણિકતા અને સામૂહિક સમૃદ્ધિ માટેના વિઝન સાથે આપણા સમુદાયને માર્ગદર્શન આપનારા સમર્પિત વ્યક્તિઓને મળો.")}
             </p>
           </div>
         </div>
