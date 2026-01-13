@@ -45,141 +45,143 @@ const experts: Expert[] = [
   {
     id: "1",
     personal: {
-      fullName: "Dr. Farhan Ahmed Patel",
-      identity: "Cardiologist",
+      fullName: "Riyaz Ahmed Sunnivora",
+      identity: "IT Professional",
       gender: "Male",
-      maritalStatus: "Married",
-      city: "Rajkot",
-      contactNo: "+91 98765 12345",
-      email: "dr.farhan@healthcare.com",
+      maritalStatus: "Unmarried",
+      city: "Jetpur",
+      contactNo: "+91 88 66 22 7240",
+      email: "riyaza2111@gmail.com",
       bloodGroup: "O+",
-      currentAddress: "205, Heart Care Hospital, Race Course Road, Rajkot",
-      permanentAddress: "15, Green Valley Society, Kalavad Road, Rajkot - 360005",
+      currentAddress: "F-108, Classic Homes, Sarkhej Road, Nr.Ambar Tower, Ahmedabad-380055",
+      permanentAddress: "Gondal Gate, Haweli Road, Nr. Madina Masjid, Jetpur-360370",
     },
     education: {
-      highestQualification: "MD (Cardiology), DM",
-      passOutYear: "2010",
-      institution: "AIIMS, New Delhi",
+      highestQualification: "M.Sc.IT with CA",
+      passOutYear: "2020",
+      institution: "Atmiya University-Rajkot",
     },
     occupation: {
-      profession: "Doctor",
-      designation: "Senior Cardiologist & HOD",
-      company: "Heart Care Hospital, Rajkot",
+      profession: "Web Developer/CRM Admin",
+      designation: "Backend Developer cum Data Management Officer",
+      company: "MHC",
     },
     expertise: {
-      category: "Medical",
-      area: "Cardiology & Heart Diseases",
-      description: "Specializing in interventional cardiology, angioplasty, and heart failure management. Over 15 years of experience in treating complex cardiac conditions.",
-      contactSituation: "For heart-related medical consultations and emergencies",
-      contactTimings: "Mon-Sat: 10 AM - 2 PM, 5 PM - 8 PM",
-      contactSource: "Phone, Email, Hospital Visit",
-      notes: "Available for community members at discounted consultation fees",
+      category: "IT",
+      area: "Information Technology, Web Development, Education",
+      description: "Provides expertise in Information Technology, Web Development, and Computer Science education, focusing on practical skills and modern technologies.",
+      contactSituation: "For inquiries related to IT corporate services or guidance about Computer relevant studies",
+      contactTimings: "Sat-Sun: After 10 AM Anytime",
+      contactSource: "Phone, Email, WhatsApp, LinkedIn",
+      notes: "",
     },
   },
   {
     id: "2",
     personal: {
-      fullName: "Advocate Salma Khatun Desai",
-      gender: "Female",
-      maritalStatus: "Married",
-      city: "Ahmedabad",
-      contactNo: "+91 94265 78901",
-      email: "advocate.salma@legalfirm.com",
+      fullName: "Sunnivora AdilBhai SalimBhai",
+      identity: "Businessman",
+      gender: "Male",
+      maritalStatus: "Unmarried",
+      city: "Jetpur",
+      contactNo: "+91 95108 97108",
+      email: "",
       bloodGroup: "A+",
-      currentAddress: "Floor 4, Justice Tower, SG Highway, Ahmedabad",
-      permanentAddress: "B-42, Gulbai Tekra, Ahmedabad - 380006",
+      currentAddress: "Gondal Darwaja, Ambli Sheri, Vorawad, Jetpur-360 370",
+      permanentAddress: "Same as Current Address",
     },
     education: {
-      highestQualification: "LLB, LLM (Family Law)",
-      passOutYear: "2008",
-      institution: "Gujarat National Law University",
+      highestQualification: "MBA (Till 2nd Year)",
+      passOutYear: "2015",
+      institution: "C.L. College-Junagadh",
     },
     occupation: {
-      profession: "Advocate",
-      designation: "Senior Partner",
-      company: "Desai & Associates Law Firm",
+      profession: "Business",
+      designation: "Footware Shop Owner",
+      company: "Teen Ekka Shoes",
     },
     expertise: {
-      category: "Legal",
-      area: "Family Law & Property Disputes",
-      description: "Expert in family law matters including marriage, divorce, maintenance, and inheritance. Also handles property disputes and civil litigation.",
-      contactSituation: "For legal advice on family matters, property issues, and civil disputes",
+      category: "Business",
+      area: "Footware Business related knowledge",
+      description: "Provides expert support for business and social service–related activities.",
+      contactSituation: "For any kind of socail activity and help",
       contactTimings: "Mon-Fri: 11 AM - 6 PM, Sat: 11 AM - 2 PM",
-      contactSource: "Phone, Email, Office Appointment",
-      notes: "First consultation free for SKSVS members",
+      contactSource: "Phone, By Shop Visit",
+      notes: "",
     },
   },
   {
     id: "3",
     personal: {
-      fullName: "Prof. Imran Hussain Vohra",
-      identity: "Educationist",
+      fullName: "Firoz Ismail Sunnivora",
+      identity: "Maintenance Officer",
       gender: "Male",
       maritalStatus: "Married",
-      city: "Junagadh",
-      contactNo: "+91 97123 45678",
-      email: "prof.imran@education.ac.in",
+      city: "Jetpur",
+      contactNo: "+91 98257 67267",
+      email: "fantastic.firoz@gmail.com",
       bloodGroup: "B+",
-      currentAddress: "Department of Physics, Gujarat University, Junagadh Campus",
-      permanentAddress: "23, Teacher's Colony, Girnar Road, Junagadh - 362001",
+      currentAddress: "Gondal Darvaja, Nr. Madina Masjid Tower, Jetpur-360370",
+      permanentAddress: "Same as Current Address",
     },
     education: {
-      highestQualification: "PhD (Physics), M.Sc",
-      passOutYear: "2005",
-      institution: "IIT Bombay",
+      highestQualification: "B.Com",
+      passOutYear: "2007",
+      institution: "G.K & C.K. Bosamia College-Jetpur",
     },
     occupation: {
-      profession: "Professor",
-      designation: "Head of Department - Physics",
-      company: "Gujarat University, Junagadh Campus",
+      profession: "Management",
+      designation: "Department Incharge",
+      company: "N.M. Virani/WolkHardt Hospital-Rajkot",
     },
     expertise: {
-      category: "Educational",
-      area: "Academic Guidance & Career Counseling",
-      description: "Provides guidance for students pursuing science education, helps with university admissions, and offers career counseling for STEM fields.",
-      contactSituation: "For academic guidance, career counseling, and educational mentorship",
-      contactTimings: "Tue-Thu: 4 PM - 7 PM, Weekends by appointment",
-      contactSource: "Phone, Email, University Office",
-      notes: "Conducts free monthly workshops for community students",
+      category: "Management",
+      area: "Health Care, Documentation",
+      description: "Knowledge of Health Care industry, Good at documentation creation.",
+      contactSituation: "For Health Care & Legal Correspondence",
+      contactTimings: "Mon-Sun: 09:00 AM - 10:30 PM",
+      contactSource: "Phone, Email",
+      notes: "",
     },
   },
   {
     id: "4",
     personal: {
-      fullName: "Rashid Bhai Merchant",
+      fullName: "Imran Shahzad Sunnivora",
+      identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
       gender: "Male",
       maritalStatus: "Married",
-      city: "Surat",
-      contactNo: "+91 98255 67890",
-      email: "rashid@techsolutions.in",
+      city: "Jetpur",
+      contactNo: "+91 97 2400 2400",
+      email: "",
       bloodGroup: "AB+",
-      currentAddress: "Tech Park, Ring Road, Surat - 395002",
-      permanentAddress: "Villa 12, Diamond City, Vesu, Surat - 395007",
+      currentAddress: "Boot House, Bhadreshvar Street, Gondal Darvaja, Jetpur-360 370",
+      permanentAddress: "Same as Current Address",
     },
     education: {
-      highestQualification: "B.Tech (Computer Science), MBA",
-      passOutYear: "2012",
-      institution: "NIT Surat, IIM Ahmedabad",
+      highestQualification: "B.D.S (Bechelor Of Dental Surgery)",
+      passOutYear: "2013",
+      institution: "S.N. Institiute Of Dental Science-Gulbarga",
     },
     occupation: {
-      profession: "Entrepreneur",
-      designation: "Founder & CEO",
-      company: "TechSolutions India Pvt Ltd",
+      profession: "Dental Clinic",
+      designation: "Dentist",
+      company: "Btrisi Dental Clinic",
     },
     expertise: {
-      category: "IT",
-      area: "Software Development & Digital Transformation",
-      description: "Expertise in building digital solutions for businesses. Helps startups and SMEs with technology strategy, software development, and digital marketing.",
-      contactSituation: "For technology consulting, startup mentoring, and business digitalization",
-      contactTimings: "Mon-Fri: 2 PM - 6 PM",
-      contactSource: "Email, LinkedIn, Office Meeting",
-      notes: "Offers internships and job opportunities for community youth",
+      category: "Medical",
+      area: "Maqtab Guidance, Hifz Guidance, Education Guidance",
+      description: "Capable of providing structured guidance in Deeni (Islamic) and general education, with a clear understanding of current essential elements and present-day requirements.",
+      contactSituation: "For reliable guidance in education and assists in addressing and resolving dental health concerns",
+      contactTimings: "07-10 AM & 10-11 PM",
+      contactSource: "Phone, In Person",
+      notes: "",
     },
   },
 ];
 
-const categories = ["All", "Medical", "Legal", "Educational", "Business", "IT", "Social"];
-const cities = ["All", "Rajkot", "Ahmedabad", "Junagadh", "Surat", "Jamnagar", "Bhavnagar"];
+const categories = ["All", "Medical", "Legal", "Management", "Educational", "Business", "IT", "Religious", "Social Service"];
+const cities = ["All", "Jetpur", "Mangrol", "Junagadh", "Veraval", "Una", "Diu", "Delvada", "Others"];
 const bloodGroups = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const genders = ["All", "Male", "Female"];
 
@@ -188,12 +190,31 @@ export default function ExpertsDirectory() {
   const [cityFilter, setCityFilter] = useState("All");
   const [bloodGroupFilter, setBloodGroupFilter] = useState("All");
   const [genderFilter, setGenderFilter] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const filteredExperts = experts.filter((expert) => {
     if (categoryFilter !== "All" && expert.expertise.category !== categoryFilter) return false;
     if (cityFilter !== "All" && expert.personal.city !== cityFilter) return false;
     if (bloodGroupFilter !== "All" && expert.personal.bloodGroup !== bloodGroupFilter) return false;
     if (genderFilter !== "All" && expert.personal.gender !== genderFilter) return false;
+
+    if (searchQuery.trim() !== "") {
+      const query = searchQuery.toLowerCase();
+
+      const searchableText = `
+        ${expert.personal.fullName}
+        ${expert.personal.identity}
+        ${expert.personal.city}
+        ${expert.occupation.profession}
+        ${expert.occupation.designation}
+        ${expert.occupation.company}
+        ${expert.expertise.area}
+        ${expert.expertise.description}
+      `.toLowerCase();
+
+      if (!searchableText.includes(query)) return false;
+    }
+
     return true;
   });
 
@@ -207,7 +228,7 @@ export default function ExpertsDirectory() {
               Community Experts Directory
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Find the right professional from our community. Connect with doctors, lawyers, educators, and business experts.
+              Find the right professional from our community. Connect with Doctors, Engineers, Educators, and Business experts.
             </p>
           </div>
         </div>
@@ -259,6 +280,17 @@ export default function ExpertsDirectory() {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+          <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="col-span-2 md:col-span-4">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search by name, profession, expertise, city..."
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
           </div>
         </div>
       </section>

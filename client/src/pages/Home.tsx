@@ -6,16 +6,16 @@ import { Users, MapPin, Briefcase, Award, ArrowRight, Megaphone, FileText, Phone
 import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 
 const stats = [
-  { icon: Users, value: "2,500+", label: "Professionals" },
-  { icon: MapPin, value: "45+", label: "Cities Covered" },
-  { icon: Briefcase, value: "12", label: "Expertise Categories" },
-  { icon: Award, value: "50+", label: "Years of Service" },
+  { icon: Users, value: "800+", label: "Professionals" },
+  { icon: MapPin, value: "8+", label: "Cities Covered" },
+  { icon: Briefcase, value: "12+", label: "Expertise Categories" },
+  { icon: Award, value: "5+", label: "Years of Service" },
 ];
 
 const quickLinks = [
   {
     icon: Users,
-    title: "Community Experts Directory",
+    title: "Community Experts Directory/Profiles",
     description: "Find professionals and experts from our community",
     href: "/experts",
     color: "bg-primary/10 text-primary",
@@ -36,8 +36,8 @@ const quickLinks = [
   },
   {
     icon: Phone,
-    title: "Contact Us",
-    description: "Get in touch with community leadership",
+    title: "Contact/Inquiry",
+    description: "Get in touch with community developers",
     href: "/contact",
     color: "bg-chart-3/10 text-chart-3",
   },

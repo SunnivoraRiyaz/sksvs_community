@@ -53,13 +53,13 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 opacity-80 flex-shrink-0" />
-                <span className="text-sm opacity-80">info@sksvs.org</span>
+                <span className="text-sm opacity-80">info@sksvs.in</span>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-serif text-lg font-semibold mb-4">Follow Us</h4>
+            <h4 className="font-serif text-lg font-semibold mb-4">Follow Us On Social Media</h4>
             <div className="flex gap-3">
               {[
                 { icon: Facebook, label: "Facebook" },

@@ -6,27 +6,27 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Mail, Phone, MapPin, Clock, Send, Code, Github, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, Code, Github, Linkedin, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const contactInfo = [
   {
     icon: Mail,
     title: "Email",
-    value: "info@sksvs.org",
+    value: "info@sksvs.in",
     description: "For general inquiries",
   },
   {
     icon: Phone,
     title: "Phone",
     value: "+91 98765 43210",
-    description: "Mon-Sat, 10 AM - 6 PM",
+    description: "Sat-Sun, 10 AM - 10 PM",
   },
   {
-    icon: MapPin,
-    title: "Address",
-    value: "SKSVS Community Hall",
-    description: "Race Course Road, Rajkot - 360001",
+    icon: MessageCircle,
+    title: "WhatsApp",
+    value: "+91 98765 12345",
+    description: "SKSVS Official WhatsApp Number",
   },
   {
     icon: Clock,
@@ -38,18 +38,18 @@ const contactInfo = [
 
 const developers = [
   {
-    name: "Ahmed Raza Khan",
-    role: "Full Stack Developer",
-    email: "ahmed@devstudio.in",
-    github: "ahmedrazakhan",
-    linkedin: "ahmedrazakhan",
+    name: "Riyaz Sunnivora",
+    role: "Web Developer",
+    email: "riyaz786@sksvs.com",
+    github: "riyazsunnivora",
+    linkedin: "sunnivorariyaz",
   },
   {
-    name: "Fatima Shaikh",
-    role: "UI/UX Designer",
-    email: "fatima@devstudio.in",
-    github: "fatimashaikh",
-    linkedin: "fatimashaikh",
+    name: "Mahir Sodagar",
+    role: "MERN Stack Developer",
+    email: "mahir786@sksvs.com",
+    github: "sodagar_mahir",
+    linkedin: "mahirvora",
   },
 ];
 

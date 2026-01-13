@@ -5,8 +5,8 @@ import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 
 const values = [
   { icon: Heart, title: "Unity", desc: "Strength through togetherness and mutual respect" },
-  { icon: BookOpen, title: "Education", desc: "Empowering through knowledge and learning" },
-  { icon: HandHeart, title: "Service", desc: "Selfless dedication to community welfare" },
+  { icon: BookOpen, title: "Knowledge", desc: "Empowering through knowledge and learning" },
+  { icon: HandHeart, title: "Soccial Service", desc: "Selfless dedication to community welfare" },
   { icon: Scale, title: "Justice", desc: "Fair and impartial resolution of disputes" },
 ];
 
@@ -63,13 +63,13 @@ export default function About() {
               </h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  The Samast Kathiyawad Sunnivora Samaj (SKSVS) has its roots deeply embedded in the rich cultural heritage of the Kathiyawad region in Gujarat, India. Established over five decades ago, our community organization was formed with the vision of uniting members across geographical boundaries.
+                  The Samast Kathiyawad Sunnivora Samaj (SKSVS) has its roots deeply embedded in the rich cultural heritage of the Kathiyawad region in Gujarat, India. Established over five years ago, our community organization was formed with the vision of uniting members across geographical boundaries.
                 </p>
                 <p>
-                  What began as small gatherings of like-minded individuals has grown into a robust network spanning over 45 cities, connecting thousands of families and professionals who share common values and aspirations.
+                  What began as small gatherings of like-minded individuals has grown into a robust network spanning over 8 cities, connecting thousands of families and professionals who share common values and aspirations.
                 </p>
                 <p>
-                  Through decades of dedicated service, SKSVS has played a pivotal role in education, healthcare initiatives, and social welfare programs that have transformed countless lives within our community.
+                  Through sevral years of dedicated service, SKSVS has played a pivotal role in education, healthcare initiatives, and social welfare programs that have transformed countless lives within our Sunnivora community.
                 </p>
               </div>
             </div>
@@ -77,7 +77,7 @@ export default function About() {
               <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-primary/20 via-accent/10 to-primary/5 flex items-center justify-center">
                 <div className="text-center p-8">
                   <img src={logoImg} alt="SKSVS Logo" className="w-32 h-32 object-contain mx-auto mb-4" />
-                  <h3 className="font-serif text-2xl font-bold text-foreground">Since 1975</h3>
+                  <h3 className="font-serif text-2xl font-bold text-foreground">Since 2020</h3>
                   <p className="text-muted-foreground">Serving Our Community</p>
                 </div>
               </div>
@@ -145,7 +145,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-primary text-primary-foreground">
+      <section className="py-16 lg:py-24 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <Eye className="h-12 w-12 mx-auto mb-6 text-accent" />
