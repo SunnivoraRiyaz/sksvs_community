@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Users, MapPin, Briefcase, Award, ArrowRight, Megaphone, FileText, Phone, Heart, Globe, Lightbulb } from "lucide-react";
 import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
-import heroImg from "@assets/stock_images/community_unity_hand_4066ea38.jpg";
+import heroImg from "@assets/community_1768404982222.jpg";
 import { useLanguage } from "@/lib/language";
 
 const stats = [
@@ -84,15 +84,15 @@ export default function Home() {
   const { t } = useLanguage();
   return (
     <Layout>
-      <section className="relative min-h-screen flex items-center overflow-hidden">
+      <section className="relative min-h-[85vh] flex items-center overflow-hidden">
         {/* Hero Image Background */}
         <div className="absolute inset-0 z-0">
           <img 
             src={heroImg} 
             alt="Community Unity" 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-transparent dark:from-black dark:via-black/80" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-transparent dark:from-black dark:via-black/80" />
         </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 z-10">
@@ -160,51 +160,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Community in Action Grid */}
-      <section className="py-32 lg:py-48 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row justify-between items-end mb-20 gap-8">
-            <div className="max-w-2xl">
-              <h2 className="font-serif text-5xl lg:text-7xl font-bold text-foreground mb-8 leading-tight">
-                {t("Community in", "સમુદાય")}<br />
-                <span className="text-primary italic">{t("Vibrant Action", "ક્રિયાશીલ")}</span>
-              </h2>
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                {t("Exploring our initiatives and collective efforts that shape a brighter future for every member.", "અમારી પહેલ અને સામૂહિક પ્રયાસોની શોધ જે દરેક સભ્ય માટે ઉજ્જવળ ભવિષ્ય ઘડે છે.")}
-              </p>
-            </div>
-            <Link href="/announcements">
-              <Button variant="ghost" className="text-lg font-bold hover:bg-primary/5 gap-2 group">
-                {t("View All Activities", "બધી પ્રવૃત્તિઓ જુઓ")}
-                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
+    <section className="py-24 lg:py-32 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row justify-between items-end mb-16 gap-8">
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-4xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
+              {t("Community in", "સમુદાય")}<br />
+              <span className="text-primary italic">{t("Vibrant Action", "ક્રિયાશીલ")}</span>
+            </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              {t("Exploring our initiatives and collective efforts that shape a brighter future for every member.", "અમારી પહેલ અને સામૂહિક પ્રયાસોની શોધ જે દરેક સભ્ય માટે ઉજ્જવળ ભવિષ્ય ઘડે છે.")}
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 h-[800px]">
-            {activityGrid.map((item, idx) => (
-              <div 
-                key={idx} 
-                className={`relative group overflow-hidden rounded-[32px] ${item.size} cursor-pointer`}
-                data-testid={`activity-grid-${idx}`}
-              >
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10">
-                  <h3 className="text-3xl font-serif font-bold text-white mb-2">{t(item.title, item.guTitle)}</h3>
-                  <div className="h-1 w-12 bg-accent rounded-full mb-4" />
-                  <p className="text-white/80 font-medium translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    {t("Explore our commitment to", "અમારી પ્રતિબદ્ધતા") + " " + t(item.title, item.guTitle)}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Link href="/announcements">
+            <Button variant="ghost" className="text-base font-bold hover:bg-primary/5 gap-2 group">
+              {t("View All Activities", "બધી પ્રવૃત્તિઓ જુઓ")}
+              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </Link>
         </div>
-      </section>
+
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 min-h-[600px]">
+          {activityGrid.map((item, idx) => (
+            <div 
+              key={idx} 
+              className={`relative group overflow-hidden rounded-[24px] ${item.size} cursor-pointer shadow-lg`}
+              data-testid={`activity-grid-${idx}`}
+            >
+              <img 
+                src={item.image} 
+                alt={item.title} 
+                className="w-full h-full min-h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                style={ { minHeight: '100%' } }
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-100 flex flex-col justify-end p-8">
+                <h3 className="text-2xl font-serif font-bold text-white mb-2">{t(item.title, item.guTitle)}</h3>
+                <div className="h-1 w-10 bg-accent rounded-full mb-3" />
+                <p className="text-white/80 text-sm font-medium translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                  {t("Explore our commitment to", "અમારી પ્રતિબદ્ધતા") + " " + t(item.title, item.guTitle)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
 
       <section className="py-32 lg:py-48 bg-primary relative overflow-hidden">
         <div className="absolute inset-0 pattern-bg opacity-5" />

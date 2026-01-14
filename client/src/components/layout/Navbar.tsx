@@ -39,8 +39,8 @@ export function Navbar() {
             </div>
           </Link>
 
-          <div className="hidden xl:flex items-center gap-2">
-            <nav className="flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-12">
+            <nav className="flex items-center gap-2">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 return (
