@@ -24,7 +24,7 @@ const activityGrid = [
   {
     title: "Education Support",
     guTitle: "શિક્ષણ સહાય",
-    image: "https://images.unsplash.com/photo-1523050335392-9beffa5d2205?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&q=80&w=800",
     size: "col-span-1 row-span-1",
   },
   {

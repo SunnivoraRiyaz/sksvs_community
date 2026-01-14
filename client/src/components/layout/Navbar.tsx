@@ -39,21 +39,21 @@ export function Navbar() {
             </div>
           </Link>
 
-          <div className="hidden xl:flex items-center gap-12">
-            <nav className="flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-1">
+            <nav className="flex items-center gap-1.5 mr-4">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 return (
                   <Link key={link.href} href={link.href}>
                     <span
                       data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                      className={`flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[13px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
                         location === link.href
                           ? "bg-primary/10 text-primary border-b-2 border-accent"
                           : "text-foreground/70 hover:text-primary hover:bg-muted"
                       }`}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-3.5 w-3.5" />
                       {t(link.label, link.guLabel)}
                     </span>
                   </Link>
