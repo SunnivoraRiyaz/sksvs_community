@@ -82,6 +82,28 @@ const quickLinks = [
   },
 ];
 
+const expertiseVarieties = [
+  { icon: Globe, label: "Doctors", guLabel: "ડોકટરો" },
+  { icon: Briefcase, label: "Engineers", guLabel: "એન્જિનિયરો" },
+  { icon: FileText, label: "CAs", guLabel: "સીએ" },
+  { icon: Lightbulb, label: "Scholars", guLabel: "વિદ્વાનો" },
+  { icon: Users, label: "IT Professionals", guLabel: "આઈટી પ્રોફેશનલ્સ" },
+  { icon: Award, label: "Businessmen", guLabel: "વેપારીઓ" },
+  { icon: Heart, label: "Social Workers", guLabel: "સામાજિક કાર્યકરો" },
+  { icon: MapPin, label: "Lawyers", guLabel: "વકીલો" }
+];
+
+const citiesCovered = [
+  { name: "Veraval", guName: "વેરાવળ" },
+  { name: "Mangrol", guName: "માંગરોળ" },
+  { name: "Junagadh", guName: "જૂનાગઢ" },
+  { name: "Jetpur", guName: "જેતપુર" },
+  { name: "Prabhas Patan", guName: "પ્રભાસ પાટણ" },
+  { name: "Una", guName: "ઉના" },
+  { name: "Delwada", guName: "દેલવાડા" },
+  { name: "Aurangabad", guName: "ઔરંગાબાદ" }
+];
+
 export default function Home() {
   const { t } = useLanguage();
   return (
@@ -268,6 +290,50 @@ export default function Home() {
                 </Card>
               </Link>
             ))}
+          </div>
+
+          {/* New Sections: Expertise & Cities */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-24">
+            {/* Expertise Varieties */}
+            <div className="bg-white/40 backdrop-blur-md rounded-[40px] p-10 shadow-xl border border-white/20">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="p-3 bg-primary/10 rounded-2xl">
+                  <Briefcase className="h-8 w-8 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-serif font-bold text-foreground">{t("SKSVS Expertise", "SKSVS નિષ્ણાતો")}</h3>
+                  <p className="text-sm text-muted-foreground">{t("Diverse professional landscape", "વિવિધ વ્યાવસાયિક ક્ષેત્રો")}</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {expertiseVarieties.map((item, idx) => (
+                  <div key={idx} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-white hover:bg-primary/5 hover:scale-105 transition-all duration-300 border border-transparent hover:border-primary/10 shadow-sm group">
+                    <item.icon className="h-6 w-6 text-primary/60 group-hover:text-primary transition-colors" />
+                    <span className="text-xs font-bold text-center text-foreground/80 group-hover:text-primary">{t(item.label, item.guLabel)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Cities Covered */}
+            <div className="bg-white/40 backdrop-blur-md rounded-[40px] p-10 shadow-xl border border-white/20">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="p-3 bg-accent/20 rounded-2xl">
+                  <MapPin className="h-8 w-8 text-accent-foreground" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-serif font-bold text-foreground">{t("Cities Covered", "આવરી લેવામાં આવેલા શહેરો")}</h3>
+                  <p className="text-sm text-muted-foreground">{t("Our growing community network", "અમારું વિકસતું નેટવર્ક")}</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {citiesCovered.map((city, idx) => (
+                  <div key={idx} className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white hover:bg-accent/10 hover:scale-105 transition-all duration-300 border border-transparent hover:border-accent/20 shadow-sm group aspect-square">
+                    <span className="text-sm font-bold text-center text-foreground group-hover:text-accent-foreground">{t(city.name, city.guName)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

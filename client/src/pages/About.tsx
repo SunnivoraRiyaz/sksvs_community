@@ -6,7 +6,7 @@ import {
   Stethoscope,
   HandHeart,
   Scale,
-  Eye,
+  TargetIcon,
 } from "lucide-react";
 import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 import { useLanguage } from "@/lib/language";
@@ -210,7 +210,7 @@ export default function About() {
       {/* Timeline Section */}
       <HistoryTimeline />
 
-      <section className="py-16 lg:py-24">
+      <section className="py-16 lg:py-24 bg-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl lg:text-4xl font-bold text-foreground mb-4">
@@ -262,9 +262,9 @@ export default function About() {
       <section className="py-16 lg:py-24 bg-muted/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <Eye className="h-12 w-12 mx-auto mb-6 text-accent" />
+            <TargetIcon className="h-12 w-12 mx-auto mb-6 text-accent" />
             <h2 className="font-serif text-3xl lg:text-4xl font-bold mb-6">
-              {t("Our Vision for the Future", "ભવિષ્ય માટેની અમારી દ્રષ્ટિ")}
+              {t("Our Aim for the Future", "ભવિષ્ય માટે અમારું લક્ષ્ય")}
             </h2>
             <p className="text-lg opacity-90 leading-relaxed">
               {t(
