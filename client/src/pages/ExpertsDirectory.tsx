@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -219,6 +220,14 @@ export default function ExpertsDirectory() {
     return true;
   });
 
+  const resetFilters = () => {
+    setCategoryFilter("All");
+    setCityFilter("All");
+    setBloodGroupFilter("All");
+    setGenderFilter("All");
+    setSearchQuery("");
+  };
+
   const { t } = useLanguage();
   return (
     <Layout>
@@ -301,16 +310,24 @@ export default function ExpertsDirectory() {
               </SelectContent>
             </Select>
           </div>
-          <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="col-span-2 md:col-span-4">
+          <div className="mt-4 flex flex-col md:flex-row gap-4">
+            <div className="relative flex-1">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by name, profession, expertise, city..."
-                className="w-full rounded-lg border border-border bg-background px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
               />
             </div>
+            <Button
+              variant="outline"
+              onClick={resetFilters}
+              className="h-12 px-8 rounded-xl font-bold border-primary/20 hover:bg-primary/5 hover:text-primary transition-all flex items-center gap-2 whitespace-nowrap"
+            >
+              <Droplet className="h-4 w-4 rotate-180" />
+              {t("Reset Filters", "ફિલ્ટર્સ રીસેટ કરો")}
+            </Button>
           </div>
         </div>
       </section>

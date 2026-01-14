@@ -255,15 +255,7 @@ export default function Home() {
 
       <section className="py-20 lg:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="font-serif text-4xl lg:text-5xl font-bold text-foreground mb-4">
-              {t("Quick Access", "ઝડપી ઍક્સેસ")}
-            </h2>
-            <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full" />
-            <p className="text-muted-foreground text-lg mb-16">
-              {t("Navigate to the resources you need", "તમને જોઈતા સંસાધનો પર જાઓ")}
-            </p>
-          </div>
+          
 
           {/* New Sections: Expertise & Cities */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24">
@@ -295,7 +287,7 @@ export default function Home() {
                   <MapPin className="h-8 w-8 text-accent-foreground dark:text-accent" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-serif font-bold text-foreground dark:text-white">{t("Cities Covered", "આવરી લેવામાં આવેલા શહેરો")}</h3>
+                  <h3 className="text-2xl font-serif font-bold text-foreground dark:text-white">{t("Cities Covered by SKSVS", "આવરી લેવામાં આવેલા શહેરો")}</h3>
                   <p className="text-sm text-muted-foreground dark:text-white/60">{t("Our growing community network", "અમારું વિકસતું નેટવર્ક")}</p>
                 </div>
               </div>
@@ -307,6 +299,16 @@ export default function Home() {
                 ))}
               </div>
             </div>
+          </div>
+
+          <div className="text-center mb-16">
+            <h2 className="font-serif text-4xl lg:text-5xl font-bold text-foreground mb-4">
+              {t("Quick Access", "ઝડપી ઍક્સેસ")}
+            </h2>
+            <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full" />
+            <p className="text-muted-foreground text-lg mb-16">
+              {t("Navigate to the resources you need", "તમને જોઈતા સંસાધનો પર જાઓ")}
+            </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">

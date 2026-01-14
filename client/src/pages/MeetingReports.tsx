@@ -19,9 +19,9 @@ interface MeetingReport {
 const meetings: MeetingReport[] = [
   {
     id: "1",
-    title: "Executive Committee Meeting - Q4 Review",
-    date: "December 15, 2025",
-    venue: "SKSVS Community Hall, Rajkot",
+    title: "General Body Meeting - Annual",
+    date: "January 18, 2026",
+    venue: "Galgaliya Dhaba, Jetpur",
     agenda: [
       "Review of Q4 2025 activities and achievements",
       "Financial statements and budget utilization",
@@ -41,7 +41,7 @@ const meetings: MeetingReport[] = [
     id: "2",
     title: "Education Committee - Scholarship Review",
     date: "November 28, 2025",
-    venue: "Virtual Meeting (Google Meet)",
+    venue: "AYZ Hotel, Veraval",
     agenda: [
       "Review of scholarship applications for 2025-26",
       "Selection criteria and evaluation process",
@@ -60,8 +60,8 @@ const meetings: MeetingReport[] = [
   {
     id: "3",
     title: "Healthcare Initiative Planning Meeting",
-    date: "November 10, 2025",
-    venue: "Heart Care Hospital Conference Room, Rajkot",
+    date: "November 10, 2024",
+    venue: "Heart Care Hospital Conference Room, Junagadh",
     agenda: [
       "Health camp schedule for 2026",
       "Tie-up with hospitals for discounted treatment",
@@ -79,9 +79,29 @@ const meetings: MeetingReport[] = [
   },
   {
     id: "4",
-    title: "General Body Meeting - Mid-Year Update",
-    date: "October 5, 2025",
-    venue: "Town Hall, Ahmedabad",
+    title: "Settlement Committee Meeting",
+    date: "October 5, 2024",
+    venue: "Town Hall, Una",
+    agenda: [
+      "President's address on community progress",
+      "Financial report for H1 2025",
+      "New member induction",
+      "Open forum for suggestions",
+    ],
+    summary: "The mid-year general body meeting saw participation of over 200 community members. The president highlighted key achievements including the successful launch of the expert directory and increased scholarship disbursements.",
+    decisions: [
+      "Annual membership fee revised to ₹500 (from ₹300)",
+      "Lifetime membership option introduced at ₹5,000",
+      "Regional coordinators appointed for 5 new cities",
+      "Women's wing to be formally established",
+    ],
+    hasAttachment: true,
+  },
+  {
+    id: "5",
+    title: "Executive Committee Meeting",
+    date: "October 5, 2023",
+    venue: "City Point, Mangrol",
     agenda: [
       "President's address on community progress",
       "Financial report for H1 2025",
