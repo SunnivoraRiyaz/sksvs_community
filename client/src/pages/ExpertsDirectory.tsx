@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { User, GraduationCap, Briefcase, Star, Phone, Mail, MapPin, Clock, Droplet } from "lucide-react";
+import { User, GraduationCap, Briefcase, Star, Phone, Mail, MapPin, Clock, Droplet, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 
 interface Expert {
@@ -193,6 +193,8 @@ export default function ExpertsDirectory() {
   const [bloodGroupFilter, setBloodGroupFilter] = useState("All");
   const [genderFilter, setGenderFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 5;
 
   const filteredExperts = experts.filter((expert) => {
     if (categoryFilter !== "All" && expert.expertise.category !== categoryFilter) return false;
@@ -220,12 +222,23 @@ export default function ExpertsDirectory() {
     return true;
   });
 
+  // Pagination logic
+  const totalPages = Math.ceil(filteredExperts.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedExperts = filteredExperts.slice(startIndex, startIndex + itemsPerPage);
+
   const resetFilters = () => {
     setCategoryFilter("All");
     setCityFilter("All");
     setBloodGroupFilter("All");
     setGenderFilter("All");
     setSearchQuery("");
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const { t } = useLanguage();
@@ -339,7 +352,7 @@ export default function ExpertsDirectory() {
           </p>
 
           <div className="space-y-6">
-            {filteredExperts.map((expert) => (
+            {paginatedExperts.map((expert) => (
               <Card key={expert.id} className="border-0 shadow-lg overflow-hidden" data-testid={`card-expert-${expert.id}`}>
                 <CardContent className="p-0">
                   <div className="bg-primary p-4 sm:p-6">
@@ -450,6 +463,47 @@ export default function ExpertsDirectory() {
               </Card>
             ))}
           </div>
+
+          {filteredExperts.length > itemsPerPage && (
+            <div className="mt-12 flex justify-center items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="rounded-xl border-primary/20"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              
+              <div className="flex items-center gap-1 mx-4">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <Button
+                    key={page}
+                    variant={currentPage === page ? "default" : "outline"}
+                    onClick={() => handlePageChange(page)}
+                    className={`w-10 h-10 rounded-xl font-bold ${
+                      currentPage === page 
+                        ? "bg-primary text-white shadow-lg shadow-primary/30" 
+                        : "border-primary/20 text-muted-foreground hover:text-primary hover:bg-primary/5"
+                    }`}
+                  >
+                    {page}
+                  </Button>
+                ))}
+              </div>
+
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="rounded-xl border-primary/20"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
+          )}
 
           {filteredExperts.length === 0 && (
             <div className="text-center py-16">
