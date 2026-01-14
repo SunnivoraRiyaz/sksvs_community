@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Users, MapPin, Briefcase, Award, ArrowRight, Megaphone, FileText, Phone, Heart, Globe, Lightbulb } from "lucide-react";
+import communityGatheringsImg from "@assets/community_togather_1768409321418.png";
+import youthEmpowermentImg from "@assets/youth_1768409329123.png";
 import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 import heroImg from "@assets/community_1768404982222.jpg";
 import { useLanguage } from "@/lib/language";
@@ -18,7 +20,7 @@ const activityGrid = [
   {
     title: "Community Gatherings",
     guTitle: "સમુદાય મેળાવડા",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=800",
+    image: communityGatheringsImg,
     size: "col-span-2 row-span-2",
   },
   {
@@ -36,7 +38,7 @@ const activityGrid = [
   {
     title: "Youth Empowerment",
     guTitle: "યુવા સશક્તિકરણ",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800",
+    image: youthEmpowermentImg,
     size: "col-span-2 row-span-1",
   },
 ];
