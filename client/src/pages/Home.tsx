@@ -148,30 +148,22 @@ export default function Home() {
                 </Button>
               </Link>
               <Link href="/about">
-                <Button size="lg" variant="outline" className="border-white/40 text-white hover:bg-white/10 backdrop-blur-md px-10 h-16 text-lg rounded-2xl" data-testid="button-learn-more">
-                  {t("Our Journey", "અમારી સફર")}
+                <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/10 text-white font-bold px-10 h-16 text-lg rounded-2xl backdrop-blur-md transition-all" data-testid="button-learn-more">
+                  {t("Our Mission", "અમારું મિશન")}
                 </Button>
               </Link>
             </div>
           </div>
         </div>
-
-        {/* Floating Logo Decoration */}
-        <div className="hidden lg:block absolute right-20 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] -z-0" />
-        <div className="hidden lg:block absolute right-32 top-1/2 -translate-y-1/2 animate-in fade-in zoom-in duration-1500 delay-300">
-          <div className="relative p-12 bg-white/5 backdrop-blur-xl rounded-[40px] border border-white/10 shadow-[0_0_100px_rgba(212,160,23,0.1)]">
-            <img src={logoImg} alt="SKSVS Logo" className="w-64 h-64 object-contain filter drop-shadow-[0_0_30px_rgba(212,160,23,0.5)]" />
-          </div>
-        </div>
       </section>
 
-      {/* Modern Stats Overlay */}
-      <section className="relative z-20 -mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-background/80 backdrop-blur-2xl rounded-[32px] p-10 lg:p-16 border border-border/50 shadow-2xl">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
-              {stats.map((stat) => (
-                <div key={stat.label} className="text-center" data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>
+      {/* Stats Section */}
+      <section className="relative z-20 -mt-16 pb-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-white dark:bg-black/40 backdrop-blur-2xl rounded-[40px] shadow-2xl border border-white/20 dark:border-white/10 overflow-hidden">
+            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-primary/5 dark:divide-white/5">
+              {stats.map((stat, index) => (
+                <div key={index} className="p-10 text-center hover:bg-primary/5 dark:hover:bg-white/5 transition-colors group">
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/5 mb-6">
                     <stat.icon className="h-8 w-8 text-primary" />
                   </div>
@@ -268,9 +260,53 @@ export default function Home() {
               {t("Quick Access", "ઝડપી ઍક્સેસ")}
             </h2>
             <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full" />
-            <p className="text-muted-foreground text-lg">
+            <p className="text-muted-foreground text-lg mb-16">
               {t("Navigate to the resources you need", "તમને જોઈતા સંસાધનો પર જાઓ")}
             </p>
+          </div>
+
+          {/* New Sections: Expertise & Cities */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24">
+            {/* Expertise Varieties */}
+            <div className="bg-white/40 dark:bg-white/5 backdrop-blur-md rounded-[40px] p-10 shadow-xl border border-white/20 dark:border-white/10">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="p-3 bg-primary/10 rounded-2xl">
+                  <Briefcase className="h-8 w-8 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-serif font-bold text-foreground dark:text-white">{t("SKSVS Expertise", "SKSVS નિષ્ણાતો")}</h3>
+                  <p className="text-sm text-muted-foreground dark:text-white/60">{t("Diverse professional landscape", "વિવિધ વ્યાવસાયિક ક્ષેત્રો")}</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {expertiseVarieties.map((item, idx) => (
+                  <div key={idx} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-white dark:bg-white/10 hover:bg-primary/5 dark:hover:bg-primary/20 hover:scale-105 transition-all duration-300 border border-transparent hover:border-primary/10 shadow-sm group">
+                    <item.icon className="h-6 w-6 text-primary/60 dark:text-primary/80 group-hover:text-primary transition-colors" />
+                    <span className="text-xs font-bold text-center text-foreground/80 dark:text-white group-hover:text-primary">{t(item.label, item.guLabel)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Cities Covered */}
+            <div className="bg-white/40 dark:bg-white/5 backdrop-blur-md rounded-[40px] p-10 shadow-xl border border-white/20 dark:border-white/10">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="p-3 bg-accent/20 rounded-2xl">
+                  <MapPin className="h-8 w-8 text-accent-foreground dark:text-accent" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-serif font-bold text-foreground dark:text-white">{t("Cities Covered", "આવરી લેવામાં આવેલા શહેરો")}</h3>
+                  <p className="text-sm text-muted-foreground dark:text-white/60">{t("Our growing community network", "અમારું વિકસતું નેટવર્ક")}</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {citiesCovered.map((city, idx) => (
+                  <div key={idx} className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-white/10 hover:bg-accent/10 dark:hover:bg-accent/20 hover:scale-105 transition-all duration-300 border border-transparent hover:border-accent/20 shadow-sm group aspect-square">
+                    <span className="text-sm font-bold text-center text-foreground dark:text-white group-hover:text-accent-foreground dark:group-hover:text-accent">{t(city.name, city.guName)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -290,50 +326,6 @@ export default function Home() {
                 </Card>
               </Link>
             ))}
-          </div>
-
-          {/* New Sections: Expertise & Cities */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-24">
-            {/* Expertise Varieties */}
-            <div className="bg-white/40 backdrop-blur-md rounded-[40px] p-10 shadow-xl border border-white/20">
-              <div className="flex items-center gap-4 mb-8">
-                <div className="p-3 bg-primary/10 rounded-2xl">
-                  <Briefcase className="h-8 w-8 text-primary" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-serif font-bold text-foreground">{t("SKSVS Expertise", "SKSVS નિષ્ણાતો")}</h3>
-                  <p className="text-sm text-muted-foreground">{t("Diverse professional landscape", "વિવિધ વ્યાવસાયિક ક્ષેત્રો")}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {expertiseVarieties.map((item, idx) => (
-                  <div key={idx} className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-white hover:bg-primary/5 hover:scale-105 transition-all duration-300 border border-transparent hover:border-primary/10 shadow-sm group">
-                    <item.icon className="h-6 w-6 text-primary/60 group-hover:text-primary transition-colors" />
-                    <span className="text-xs font-bold text-center text-foreground/80 group-hover:text-primary">{t(item.label, item.guLabel)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Cities Covered */}
-            <div className="bg-white/40 backdrop-blur-md rounded-[40px] p-10 shadow-xl border border-white/20">
-              <div className="flex items-center gap-4 mb-8">
-                <div className="p-3 bg-accent/20 rounded-2xl">
-                  <MapPin className="h-8 w-8 text-accent-foreground" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-serif font-bold text-foreground">{t("Cities Covered", "આવરી લેવામાં આવેલા શહેરો")}</h3>
-                  <p className="text-sm text-muted-foreground">{t("Our growing community network", "અમારું વિકસતું નેટવર્ક")}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {citiesCovered.map((city, idx) => (
-                  <div key={idx} className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white hover:bg-accent/10 hover:scale-105 transition-all duration-300 border border-transparent hover:border-accent/20 shadow-sm group aspect-square">
-                    <span className="text-sm font-bold text-center text-foreground group-hover:text-accent-foreground">{t(city.name, city.guName)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
