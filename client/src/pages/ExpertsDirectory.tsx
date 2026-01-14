@@ -5,6 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { User, GraduationCap, Briefcase, Star, Phone, Mail, MapPin, Clock, Droplet } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 
 interface Expert {
   id: string;
@@ -218,9 +219,10 @@ export default function ExpertsDirectory() {
     return true;
   });
 
+  const { t } = useLanguage();
   return (
     <Layout>
-      <section className="relative pattern-bg">
+      {/* <section className="relative pattern-bg">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="text-center max-w-3xl mx-auto">
@@ -229,6 +231,24 @@ export default function ExpertsDirectory() {
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Find the right professional from our community. Connect with Doctors, Engineers, Educators, and Business experts.
+            </p>
+          </div>
+        </div>
+      </section> */}
+
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary dark:bg-black z-0" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-accent/20 z-10" />
+        <div className="absolute inset-0 pattern-bg opacity-10 z-20" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 z-30">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="font-serif text-4xl lg:text-6xl font-bold text-white mb-6">
+              {t("Community Experts Directory", "સમુદાય નિષ્ણાતોની ડિરેક્ટરી")}
+            </h1>
+            <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full shadow-lg" />
+            <p className="text-xl text-white/90 leading-relaxed">
+              {t("Find the right professional from our community. Connect with Doctors, Engineers, Educators, and Business experts.", "અમારા સમુદાયમાંથી યોગ્ય વ્યાવસાયિક શોધો. ડૉક્ટરો, એન્જિનિયરો, શિક્ષકો અને વ્યવસાય નિષ્ણાતો સાથે જોડાઓ.")}
             </p>
           </div>
         </div>

@@ -41,20 +41,24 @@ export function Navbar() {
 
           <div className="hidden lg:flex items-center gap-4">
             <nav className="flex items-center gap-1">
-              {navLinks.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  <span
-                    data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                    className={`px-3 py-2 rounded-md text-sm font-semibold transition-all cursor-pointer ${
-                      location === link.href
-                        ? "bg-primary/10 text-primary border-b-2 border-accent"
-                        : "text-foreground/70 hover:text-primary hover:bg-muted"
-                    }`}
-                  >
-                    {t(link.label, link.guLabel)}
-                  </span>
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <Link key={link.href} href={link.href}>
+                    <span
+                      data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+                        location === link.href
+                          ? "bg-primary text-primary-foreground shadow-md"
+                          : "text-foreground/70 hover:text-primary hover:bg-primary/5"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {t(link.label, link.guLabel)}
+                    </span>
+                  </Link>
+                );
+              })}
             </nav>
 
             <div className="flex items-center gap-2 border-l pl-4 ml-2">
