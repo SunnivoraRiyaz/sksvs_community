@@ -107,13 +107,13 @@ export default function Home() {
               </span>
             </div>
             
-            <h1 className="font-serif text-6xl lg:text-8xl font-bold text-white mb-8 leading-[1.05]">
-              {t("A Legacy of", "વારસો")}<br />
-              <span className="text-accent drop-shadow-lg italic">{t("Unity & Progress", "એકતા અને પ્રગતિ")}</span>
+            <h1 className="font-serif text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+              {t("Samast Kathiyawad", "સમસ્ત કાઠિયાવાડ")} <br />
+              <span className="text-accent drop-shadow-sm">{t("Sunni Vora Samaj", "સુન્ની વોરા સમાજ")}</span>
             </h1>
             
-            <p className="text-xl lg:text-2xl text-white/90 mb-12 max-w-2xl leading-relaxed font-light">
-              {t("Empowering the Sunni Vora community through collective wisdom, professional networking, and shared cultural values.", "સામૂહિક ડહાપણ, વ્યાવસાયિક નેટવર્કિંગ અને સહિયારા સાંસ્કૃતિક મૂલ્યો દ્વારા સુન્ની વોરા સમુદાયને સશક્ત બનાવવો.")}
+            <p className="text-lg lg:text-xl text-white/80 mb-10 max-w-2xl leading-relaxed font-medium">
+              {t("A Legacy of Unity & Progress", "એકતા અને પ્રગતિનો વારસો")}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-6">

@@ -28,18 +28,18 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between h-16 lg:h-24">
           <Link href="/" data-testid="link-home-logo">
             <div className="flex items-center gap-3 cursor-pointer">
-              <img src={logoImg} alt="SKSVS Logo" className="w-12 h-12 lg:w-14 lg:h-14 object-contain" />
+              <img src={logoImg} alt="SKSVS Logo" className="w-12 h-12 lg:w-16 lg:h-16 object-contain" />
               <div className="hidden sm:block">
-                <h1 className="font-serif text-lg lg:text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent leading-tight">SKSVS</h1>
+                <h1 className="font-serif text-lg lg:text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent leading-tight">SKSVS</h1>
                 <p className="text-xs text-muted-foreground font-medium">{t("Community Portal", "સમુદાય પોર્ટલ")}</p>
               </div>
             </div>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-2">
             <nav className="flex items-center gap-1">
               {navLinks.map((link) => {
                 const Icon = link.icon;
@@ -47,10 +47,10 @@ export function Navbar() {
                   <Link key={link.href} href={link.href}>
                     <span
                       data-testid={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                         location === link.href
-                          ? "bg-primary text-primary-foreground shadow-md"
-                          : "text-foreground/70 hover:text-primary hover:bg-primary/5"
+                          ? "bg-primary/10 text-primary border-b-2 border-accent"
+                          : "text-foreground/70 hover:text-primary hover:bg-muted"
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -85,7 +85,7 @@ export function Navbar() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <Button
               variant="ghost"
               size="icon"
@@ -116,7 +116,7 @@ export function Navbar() {
         </div>
 
         {isOpen && (
-          <nav className="lg:hidden py-4 border-t border-border">
+          <nav className="xl:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => {
                 const Icon = link.icon;

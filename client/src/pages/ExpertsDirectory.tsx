@@ -248,7 +248,7 @@ export default function ExpertsDirectory() {
             </h1>
             <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full shadow-lg" />
             <p className="text-xl text-white/90 leading-relaxed">
-              {t("Find the right professional from our community. Connect with Doctors, Engineers, Educators, and Business experts.", "અમારા સમુદાયમાંથી યોગ્ય વ્યાવસાયિક શોધો. ડૉક્ટરો, એન્જિનિયરો, શિક્ષકો અને વ્યવસાય નિષ્ણાતો સાથે જોડાઓ.")}
+              {t("Find the right professional from our community. Connect with Doctors, Engineers, Educators, and Business experts.", "અમારા સમુદાયમાંથી યોગ્ય વ્યાવસાયિક શોધો. ડૉક્ટરો, એન્જિનિયરો, શિક્ષકો અને વ્યવસાય નિષ્ણાતો સાથે જોડાઓMeetinf.")}
             </p>
           </div>
         </div>
