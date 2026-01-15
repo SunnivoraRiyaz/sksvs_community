@@ -12,10 +12,22 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Share2,
+  Link2,
+  MessageSquare,
+  FileText,
+  Paperclip,
 } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 import { AnnouncementsStats } from "@/components/announcements/AnnouncementsStats";
 import { AnnouncementsFilterBar } from "@/components/announcements/AnnouncementsFilterBar";
+import { toast } from "sonner";
+
+interface Attachment {
+  name: string;
+  size: string;
+  type: "pdf" | "image";
+}
 
 interface Announcement {
   id: string;
@@ -24,7 +36,7 @@ interface Announcement {
   category: "announcement" | "circular" | "event";
   description: string;
   hasAttachment: boolean;
-  attachmentType?: "pdf" | "image";
+  attachments?: Attachment[];
   icon: typeof Megaphone;
 }
 
@@ -37,7 +49,10 @@ const announcements: Announcement[] = [
     description:
       "All community members are cordially invited to attend the Annual General Meeting to be held at Community Hall, Rajkot.",
     hasAttachment: true,
-    attachmentType: "pdf",
+    attachments: [
+      { name: "Event_Schedule_2026.pdf", size: "2.4 MB", type: "pdf" },
+      { name: "Registration_Form.pdf", size: "856 KB", type: "pdf" }
+    ],
     icon: Users,
   },
   {
@@ -48,7 +63,9 @@ const announcements: Announcement[] = [
     description:
       "The deadline for SKSVS Education Scholarship 2026 has been extended.",
     hasAttachment: true,
-    attachmentType: "pdf",
+    attachments: [
+      { name: "Scholarship_Guidelines.pdf", size: "1.2 MB", type: "pdf" }
+    ],
     icon: BookOpen,
   },
   {
@@ -59,7 +76,9 @@ const announcements: Announcement[] = [
     description:
       "Free health check-up camp for all community members.",
     hasAttachment: true,
-    attachmentType: "image",
+    attachments: [
+      { name: "Health_Camp_Poster.jpg", size: "3.5 MB", type: "image" }
+    ],
     icon: Heart,
   },
   {
@@ -70,7 +89,9 @@ const announcements: Announcement[] = [
     description:
       "Updated guidelines for membership registration and renewal.",
     hasAttachment: true,
-    attachmentType: "pdf",
+    attachments: [
+      { name: "Membership_Form_2026.pdf", size: "920 KB", type: "pdf" }
+    ],
     icon: Megaphone,
   },
   {
@@ -99,8 +120,68 @@ const announcements: Announcement[] = [
     category: "circular",
     description: "The latest edition of our community newsletter is now available for download.",
     hasAttachment: true,
-    attachmentType: "pdf",
+    attachments: [
+      { name: "Newsletter_Winter_2025.pdf", size: "5.8 MB", type: "pdf" }
+    ],
     icon: Megaphone,
+  },
+  {
+    id: "8",
+    title: "Youth Career Workshop",
+    date: "December 10, 2025",
+    category: "event",
+    description: "Special workshop for graduates and students focusing on modern career paths.",
+    hasAttachment: true,
+    attachments: [
+      { name: "Workshop_Agenda.pdf", size: "1.1 MB", type: "pdf" }
+    ],
+    icon: Users,
+  },
+  {
+    id: "9",
+    title: "Blood Donation Drive",
+    date: "December 5, 2025",
+    category: "event",
+    description: "Annual blood donation drive in collaboration with local blood banks.",
+    hasAttachment: false,
+    icon: Heart,
+  },
+  {
+    id: "10",
+    title: "Haj 2026 Registration Guidelines",
+    date: "November 25, 2025",
+    category: "announcement",
+    description: "Important instructions for members planning Haj pilgrimage in 2026.",
+    hasAttachment: true,
+    attachments: [
+      { name: "Haj_Checklist.pdf", size: "1.5 MB", type: "pdf" }
+    ],
+    icon: BookOpen,
+  },
+  {
+    id: "11",
+    title: "Voter ID Registration Awareness",
+    date: "November 15, 2025",
+    category: "circular",
+    description: "Guidelines for new voter registration and corrections.",
+    hasAttachment: true,
+    attachments: [
+      { name: "Registration_Process.pdf", size: "850 KB", type: "pdf" }
+    ],
+    icon: Megaphone,
+  },
+  {
+    id: "12",
+    title: "Community Sports Tournament",
+    date: "November 10, 2025",
+    category: "event",
+    description: "Cricket and Football tournament registrations now open.",
+    hasAttachment: true,
+    attachments: [
+      { name: "Sports_Rules.pdf", size: "1.3 MB", type: "pdf" },
+      { name: "Entry_Form.pdf", size: "450 KB", type: "pdf" }
+    ],
+    icon: Users,
   },
 ];
 
@@ -123,6 +204,18 @@ export default function Announcements() {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
+
+  const handleShare = (title: string) => {
+    if (navigator.share) {
+      navigator.share({
+        title: title,
+        url: window.location.href
+      }).catch(console.error);
+    } else {
+      navigator.clipboard.writeText(`${title} - ${window.location.href}`);
+      toast.success("Link copied to clipboard");
+    }
+  };
 
   const filteredAnnouncements = announcements.filter((item) => {
     const categoryMatch =
@@ -170,7 +263,7 @@ export default function Announcements() {
       </section>
 
       {/* CONTENT */}
-      <section className="py-12 lg:py-16">
+      <section className="py-12 lg:py-16 bg-muted/30">
         <div className="max-w-4xl mx-auto px-4">
 
           <AnnouncementsStats {...statsData} />
@@ -186,27 +279,80 @@ export default function Announcements() {
             {paginatedAnnouncements.map((item) => {
               const Icon = item.icon;
               return (
-                <Card key={item.id} className="shadow-md overflow-hidden">
-                  <CardContent className="p-6 flex gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <Icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <Badge className={categoryColors[item.category]}>
-                        {categoryLabels[item.category]}
-                      </Badge>
-                      <h3 className="text-lg font-semibold mt-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {item.description}
-                      </p>
-                      {item.hasAttachment && (
-                        <Button size="sm" variant="outline" className="mt-3">
-                          <Download className="h-4 w-4 mr-2" />
-                          Download
-                        </Button>
+                <Card key={item.id} className="shadow-lg border-0 bg-white dark:bg-card overflow-hidden rounded-2xl">
+                  <CardContent className="p-0">
+                    <div className="p-6">
+                      <div className="flex gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center flex-shrink-0">
+                          <Icon className="h-6 w-6 text-primary" />
+                        </div>
+                        <div className="flex-1">
+                          <Badge variant="outline" className={`mb-2 font-bold ${categoryColors[item.category]}`}>
+                            {categoryLabels[item.category]}
+                          </Badge>
+                          <h3 className="text-xl font-bold text-foreground">
+                            {item.title}
+                          </h3>
+                          <div className="flex items-center gap-2 text-muted-foreground text-sm mt-1">
+                            <Calendar className="h-4 w-4" />
+                            {item.date}
+                          </div>
+                          <p className="text-muted-foreground mt-4 leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* ATTACHMENTS LAYOUT */}
+                      {item.hasAttachment && item.attachments && (
+                        <div className="mt-6 pt-6 border-t border-border">
+                          <div className="flex items-center gap-2 mb-4">
+                            <Paperclip className="h-4 w-4 text-primary" />
+                            <span className="text-sm font-bold text-foreground">Attachments ({item.attachments.length})</span>
+                          </div>
+                          <div className="space-y-3">
+                            {item.attachments.map((file, idx) => (
+                              <div key={idx} className="flex items-center justify-between p-4 rounded-xl bg-muted/50 border border-border group hover:bg-muted transition-colors">
+                                <div className="flex items-center gap-4">
+                                  <div className="p-2 rounded-lg bg-background text-primary">
+                                    <FileText className="h-5 w-5" />
+                                  </div>
+                                  <div>
+                                    <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">{file.name}</p>
+                                    <p className="text-xs text-muted-foreground">{file.size}</p>
+                                  </div>
+                                </div>
+                                <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+                                  <Download className="h-5 w-5" />
+                                </Button>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
                       )}
+                    </div>
+
+                    {/* ACTION BAR */}
+                    <div className="bg-muted/30 px-6 py-4 flex items-center justify-between border-t border-border">
+                      <div className="flex items-center gap-4">
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="h-10 w-10 rounded-full hover:bg-white/50"
+                          onClick={() => handleShare(item.title)}
+                        >
+                          <Share2 className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full hover:bg-white/50">
+                          <Link2 className="h-4 w-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full hover:bg-white/50">
+                          <MessageSquare className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <Button variant="link" className="font-bold text-primary p-0 h-auto">
+                        Read More
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>

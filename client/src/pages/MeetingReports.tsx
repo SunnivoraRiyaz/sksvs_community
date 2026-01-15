@@ -3,8 +3,21 @@ import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Calendar, MapPin, Download, FileText, CheckCircle, Target, ChevronLeft, ChevronRight } from "lucide-react";
+import { 
+  Calendar, 
+  MapPin, 
+  Download, 
+  FileText, 
+  CheckCircle, 
+  Target, 
+  ChevronLeft, 
+  ChevronRight,
+  Share2,
+  Link2,
+  MessageSquare
+} from "lucide-react";
 import { useLanguage } from "@/lib/language";
+import { toast } from "sonner";
 
 interface MeetingReport {
   id: string;
@@ -104,17 +117,15 @@ const meetings: MeetingReport[] = [
     date: "October 5, 2023",
     venue: "City Point, Mangrol",
     agenda: [
-      "President's address on community progress",
-      "Financial report for H1 2025",
-      "New member induction",
-      "Open forum for suggestions",
+      "Review of community welfare projects",
+      "Financial audit report review",
+      "Member welfare fund allocation",
     ],
-    summary: "The mid-year general body meeting saw participation of over 200 community members. The president highlighted key achievements including the successful launch of the expert directory and increased scholarship disbursements.",
+    summary: "Strategic review of ongoing welfare initiatives. The committee discussed the efficiency of current aid distribution and explored ways to optimize community resources.",
     decisions: [
-      "Annual membership fee revised to ₹500 (from ₹300)",
-      "Lifetime membership option introduced at ₹5,000",
-      "Regional coordinators appointed for 5 new cities",
-      "Women's wing to be formally established",
+      "New medical aid criteria approved",
+      "Emergency fund allocation increased",
+      "Quarterly audit process formalized",
     ],
     hasAttachment: true,
   },
@@ -136,6 +147,114 @@ const meetings: MeetingReport[] = [
     ],
     hasAttachment: false,
   },
+  {
+    id: "7",
+    title: "Business Networking Meet",
+    date: "July 20, 2024",
+    venue: "Grand Plaza, Rajkot",
+    agenda: [
+      "Inter-city business collaboration",
+      "Community business directory update",
+      "Financial support for startups",
+    ],
+    summary: "A gathering of community entrepreneurs to foster collaboration and support new business ventures within the samaj.",
+    decisions: [
+      "Monthly networking dinners to be hosted",
+      "Business mentorship group established",
+      "Interest-free loans for small businesses approved",
+    ],
+    hasAttachment: true,
+  },
+  {
+    id: "8",
+    title: "Women's Empowerment Seminar",
+    date: "June 15, 2024",
+    venue: "Public Library, Jetpur",
+    agenda: [
+      "Skill development workshops",
+      "Financial literacy for women",
+      "Support for home-based businesses",
+    ],
+    summary: "Focused discussion on enhancing opportunities for women in the community through education and skill-building.",
+    decisions: [
+      "Tailoring and computer classes to start in August",
+      "Women's micro-finance circle created",
+      "Annual women's business fair scheduled",
+    ],
+    hasAttachment: true,
+  },
+  {
+    id: "9",
+    title: "Legal Awareness Workshop",
+    date: "May 10, 2024",
+    venue: "Court Hall, Junagadh",
+    agenda: [
+      "Property law basics",
+      "Rights and duties of citizens",
+      "Community legal aid cell",
+    ],
+    summary: "Community lawyers provided insights into essential legal matters and addressed specific concerns of the members.",
+    decisions: [
+      "Free legal aid desk every Saturday",
+      "Legal awareness booklet to be published",
+      "Mediation cell formed for internal disputes",
+    ],
+    hasAttachment: false,
+  },
+  {
+    id: "10",
+    title: "Sports Committee Planning",
+    date: "April 5, 2024",
+    venue: "Stadium Cafe, Jetpur",
+    agenda: [
+      "Annual cricket tournament planning",
+      "Infrastructure requirements for local grounds",
+      "Youth talent scouting",
+    ],
+    summary: "Detailed planning for the summer sports festival with focus on youth participation and health awareness.",
+    decisions: [
+      "Inter-city cricket league starting May 15",
+      "New sports equipment purchased for 3 centers",
+      "Sports scholarship for state-level players introduced",
+    ],
+    hasAttachment: true,
+  },
+  {
+    id: "11",
+    title: "Charity & Zakat Coordination",
+    date: "March 20, 2024",
+    venue: "Mosque Hall, Veraval",
+    agenda: [
+      "Ramadan relief program planning",
+      "Identification of needy families",
+      "Distribution logistics",
+    ],
+    summary: "Strategic meeting to ensure efficient and dignified distribution of community aid during the holy month of Ramadan.",
+    decisions: [
+      "Food kits for 500 families approved",
+      "Direct bank transfers for education aid",
+      "Local volunteer teams assigned for distribution",
+    ],
+    hasAttachment: true,
+  },
+  {
+    id: "12",
+    title: "Digital Transformation Meeting",
+    date: "February 15, 2024",
+    venue: "IT Hub, Ahmedabad",
+    agenda: [
+      "SKSVS mobile app development",
+      "Online membership records",
+      "Social media engagement",
+    ],
+    summary: "Discussion on modernizing community communications and record-keeping through digital platforms.",
+    decisions: [
+      "App development contract awarded",
+      "Member data digitization to be completed in 3 months",
+      "Digital announcement system launched",
+    ],
+    hasAttachment: false,
+  },
 ];
 
 export default function MeetingReports() {
@@ -146,6 +265,18 @@ export default function MeetingReports() {
   const totalPages = Math.ceil(meetings.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedMeetings = meetings.slice(startIndex, startIndex + itemsPerPage);
+
+  const handleShare = (title: string) => {
+    if (navigator.share) {
+      navigator.share({
+        title: title,
+        url: window.location.href
+      }).catch(console.error);
+    } else {
+      navigator.clipboard.writeText(`${title} - ${window.location.href}`);
+      toast.success("Link copied to clipboard");
+    }
+  };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -172,13 +303,13 @@ export default function MeetingReports() {
         </div>
       </section>
 
-      <section className="py-12 lg:py-16">
+      <section className="py-12 lg:py-16 bg-muted/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-6">
             {paginatedMeetings.map((meeting) => (
               <Card 
                 key={meeting.id} 
-                className="border-0 shadow-lg overflow-hidden"
+                className="border-0 shadow-lg overflow-hidden bg-white dark:bg-card rounded-2xl"
                 data-testid={`card-meeting-${meeting.id}`}
               >
                 <CardContent className="p-0">
@@ -261,14 +392,30 @@ export default function MeetingReports() {
                     </AccordionItem>
                   </Accordion>
 
-                  {meeting.hasAttachment && (
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 border-t border-border">
-                      <Button variant="outline" size="sm" className="gap-2" data-testid={`button-download-meeting-${meeting.id}`}>
-                        <Download className="h-4 w-4" />
-                        Download Full Report
+                  <div className="bg-muted/30 px-6 py-4 flex items-center justify-between border-t border-border">
+                    <div className="flex items-center gap-4">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-10 w-10 rounded-full hover:bg-white/50"
+                        onClick={() => handleShare(meeting.title)}
+                      >
+                        <Share2 className="h-4 w-4" />
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full hover:bg-white/50">
+                        <Link2 className="h-4 w-4" />
+                      </Button>
+                      <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full hover:bg-white/50">
+                        <MessageSquare className="h-4 w-4" />
                       </Button>
                     </div>
-                  )}
+                    {meeting.hasAttachment && (
+                      <Button variant="outline" size="sm" className="gap-2 rounded-lg font-bold border-primary/20 hover:bg-primary/5 hover:text-primary">
+                        <Download className="h-4 w-4" />
+                        Report
+                      </Button>
+                    )}
+                  </div>
                 </CardContent>
               </Card>
             ))}
@@ -312,6 +459,12 @@ export default function MeetingReports() {
               >
                 <ChevronRight className="h-5 w-5" />
               </Button>
+            </div>
+          )}
+
+          {paginatedMeetings.length === 0 && (
+            <div className="text-center py-16">
+              <p className="text-muted-foreground">No reports found.</p>
             </div>
           )}
         </div>
