@@ -84,7 +84,7 @@ const experts: Expert[] = [
       fullName: "Sunnivora AdilBhai SalimBhai",
       identity: "Businessman",
       gender: "Male",
-      maritalStatus: "Unmarried",
+      maritalStatus: "Married",
       city: "Jetpur",
       contactNo: "+91 95108 97108",
       email: "",
@@ -149,7 +149,7 @@ const experts: Expert[] = [
   {
     id: "4",
     personal: {
-      fullName: "Dr. xImran Shahzad Sunnivora",
+      fullName: "Dr. Imran Shahzad Sunnivora",
       identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
       gender: "Male",
       maritalStatus: "Married",
@@ -183,7 +183,7 @@ const experts: Expert[] = [
   {
     id: "5",
     personal: {
-      fullName: "Imran Shahzad Sunnivora",
+      fullName: "Salamn A. Majid Sunnivora",
       identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
       gender: "Male",
       maritalStatus: "Married",
@@ -217,7 +217,143 @@ const experts: Expert[] = [
   {
     id: "6",
     personal: {
-      fullName: "Imran Shahzad Sunnivora",
+      fullName: "Nilofar AfzalBhai Sunnivora",
+      identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
+      gender: "Female",
+      maritalStatus: "Unmarried",
+      city: "Jetpur",
+      contactNo: "+91 97 2400 2400",
+      email: "",
+      bloodGroup: "AB+",
+      currentAddress: "Boot House, Bhadreshvar Street, Gondal Darvaja, Jetpur-360 370",
+      permanentAddress: "Same as Current Address",
+    },
+    education: {
+      highestQualification: "B.D.S (Bechelor Of Dental Surgery)",
+      passOutYear: "2013",
+      institution: "S.N. Institiute Of Dental Science-Gulbarga",
+    },
+    occupation: {
+      profession: "Dental Clinic",
+      designation: "Dentist",
+      company: "Btrisi Dental Clinic",
+    },
+    expertise: {
+      category: "Medical",
+      area: "Maqtab Guidance, Hifz Guidance, Education Guidance",
+      description: "Capable of providing structured guidance in Deeni (Islamic) and general education, with a clear understanding of current essential elements and present-day requirements.",
+      contactSituation: "For reliable guidance in education and assists in addressing and resolving dental health concerns",
+      contactTimings: "07-10 AM & 10-11 PM",
+      contactSource: "Phone, In Person",
+      notes: "",
+    },
+  },
+  {
+    id: "7",
+    personal: {
+      fullName: "Sunnivora Sahil Arifbhai",
+      identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
+      gender: "Male",
+      maritalStatus: "Married",
+      city: "Jetpur",
+      contactNo: "+91 97 2400 2400",
+      email: "",
+      bloodGroup: "AB+",
+      currentAddress: "Boot House, Bhadreshvar Street, Gondal Darvaja, Jetpur-360 370",
+      permanentAddress: "Same as Current Address",
+    },
+    education: {
+      highestQualification: "B.D.S (Bechelor Of Dental Surgery)",
+      passOutYear: "2013",
+      institution: "S.N. Institiute Of Dental Science-Gulbarga",
+    },
+    occupation: {
+      profession: "Dental Clinic",
+      designation: "Dentist",
+      company: "Btrisi Dental Clinic",
+    },
+    expertise: {
+      category: "Medical",
+      area: "Maqtab Guidance, Hifz Guidance, Education Guidance",
+      description: "Capable of providing structured guidance in Deeni (Islamic) and general education, with a clear understanding of current essential elements and present-day requirements.",
+      contactSituation: "For reliable guidance in education and assists in addressing and resolving dental health concerns",
+      contactTimings: "07-10 AM & 10-11 PM",
+      contactSource: "Phone, In Person",
+      notes: "",
+    },
+  },
+  {
+    id: "8",
+    personal: {
+      fullName: "Atik Aminbhai Sunnivora",
+      identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
+      gender: "Male",
+      maritalStatus: "Married",
+      city: "Jetpur",
+      contactNo: "+91 97 2400 2400",
+      email: "",
+      bloodGroup: "AB+",
+      currentAddress: "Boot House, Bhadreshvar Street, Gondal Darvaja, Jetpur-360 370",
+      permanentAddress: "Same as Current Address",
+    },
+    education: {
+      highestQualification: "B.D.S (Bechelor Of Dental Surgery)",
+      passOutYear: "2013",
+      institution: "S.N. Institiute Of Dental Science-Gulbarga",
+    },
+    occupation: {
+      profession: "Dental Clinic",
+      designation: "Dentist",
+      company: "Btrisi Dental Clinic",
+    },
+    expertise: {
+      category: "Medical",
+      area: "Maqtab Guidance, Hifz Guidance, Education Guidance",
+      description: "Capable of providing structured guidance in Deeni (Islamic) and general education, with a clear understanding of current essential elements and present-day requirements.",
+      contactSituation: "For reliable guidance in education and assists in addressing and resolving dental health concerns",
+      contactTimings: "07-10 AM & 10-11 PM",
+      contactSource: "Phone, In Person",
+      notes: "",
+    },
+  },
+  {
+    id: "9",
+    personal: {
+      fullName: "Sabina Atik Sunnivora",
+      identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
+      gender: "Female",
+      maritalStatus: "Married",
+      city: "Jetpur",
+      contactNo: "+91 97 2400 2400",
+      email: "",
+      bloodGroup: "AB+",
+      currentAddress: "Boot House, Bhadreshvar Street, Gondal Darvaja, Jetpur-360 370",
+      permanentAddress: "Same as Current Address",
+    },
+    education: {
+      highestQualification: "B.D.S (Bechelor Of Dental Surgery)",
+      passOutYear: "2013",
+      institution: "S.N. Institiute Of Dental Science-Gulbarga",
+    },
+    occupation: {
+      profession: "Dental Clinic",
+      designation: "Dentist",
+      company: "Btrisi Dental Clinic",
+    },
+    expertise: {
+      category: "Medical",
+      area: "Maqtab Guidance, Hifz Guidance, Education Guidance",
+      description: "Capable of providing structured guidance in Deeni (Islamic) and general education, with a clear understanding of current essential elements and present-day requirements.",
+      contactSituation: "For reliable guidance in education and assists in addressing and resolving dental health concerns",
+      contactTimings: "07-10 AM & 10-11 PM",
+      contactSource: "Phone, In Person",
+      notes: "",
+    },
+  },
+  {
+    id: "10",
+    personal: {
+      fullName: "Shaikh Gufran Ibrahimbhai",
       identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
       gender: "Male",
       maritalStatus: "Married",
@@ -344,7 +480,7 @@ export default function ExpertsDirectory() {
         </div>
       </section>
 
-      <section className="py-8 bg-muted/50 border-b border-border sticky top-16 lg:top-20 z-40">
+      <section className="py-8 bg-white/90 dark:bg-card/90 backdrop-blur-md border-b border-border sticky top-0 lg:top-16 z-40 shadow-sm transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <Select value={categoryFilter} onValueChange={setCategoryFilter}>
@@ -416,7 +552,7 @@ export default function ExpertsDirectory() {
       <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-muted-foreground mb-6">
-            Showing {filteredExperts.length} expert{filteredExperts.length !== 1 ? "s" : ""}
+            Showing {filteredExperts.length} Profile{filteredExperts.length !== 1 ? "s" : ""}
           </p>
 
           <div className="space-y-6">
