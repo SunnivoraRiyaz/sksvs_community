@@ -35,7 +35,7 @@ export const MeetingsFilterBar = ({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search meeting reports..."
-          className="w-full pl-11 pr-4 py-3 bg-primary border border-accent/30 rounded-md text-sm text-foreground focus:ring-2 focus:ring-accent outline-none"
+          className="w-full pl-11 pr-4 py-3 bg-white dark:bg-primary border border-accent/30 rounded-md text-sm text-foreground focus:ring-2 focus:ring-accent outline-none placeholder:text-muted-foreground"
         />
       </div>
 
@@ -43,13 +43,13 @@ export const MeetingsFilterBar = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Year Filter */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-1.5">
+          <label className="text-xs font-bold text-muted-foreground dark:text-muted-foreground uppercase flex items-center gap-1.5">
             <Calendar className="h-3 w-3" /> Year
           </label>
           <select
             value={filters.year}
             onChange={(e) => onFilterChange("year", e.target.value)}
-            className="w-full bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent transition-all"
+            className="w-full bg-white dark:bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm text-foreground dark:text-foreground outline-none focus:ring-2 focus:ring-accent transition-all"
           >
             <option value="all">All Years</option>
             {years.map(year => (
@@ -60,13 +60,13 @@ export const MeetingsFilterBar = ({
 
         {/* Venue Filter */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-1.5">
+          <label className="text-xs font-bold text-muted-foreground dark:text-muted-foreground uppercase flex items-center gap-1.5">
             <MapPin className="h-3 w-3" /> Venue
           </label>
           <select
             value={filters.venue}
             onChange={(e) => onFilterChange("venue", e.target.value)}
-            className="w-full bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent transition-all"
+            className="w-full bg-white dark:bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm text-foreground dark:text-foreground outline-none focus:ring-2 focus:ring-accent transition-all"
           >
             <option value="all">All Venues</option>
             {venues.map(venue => (
@@ -77,13 +77,13 @@ export const MeetingsFilterBar = ({
 
         {/* Type Filter */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-1.5">
+          <label className="text-xs font-bold text-muted-foreground dark:text-muted-foreground uppercase flex items-center gap-1.5">
             <Tag className="h-3 w-3" /> Meeting Type
           </label>
           <select
             value={filters.type}
             onChange={(e) => onFilterChange("type", e.target.value)}
-            className="w-full bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent transition-all"
+            className="w-full bg-white dark:bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm text-foreground dark:text-foreground outline-none focus:ring-2 focus:ring-accent transition-all"
           >
             {types.map(type => (
               <option key={type} value={type === "All Types" ? "all" : type.toLowerCase()}>
@@ -95,13 +95,13 @@ export const MeetingsFilterBar = ({
 
         {/* Status Filter */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-muted-foreground uppercase flex items-center gap-1.5">
+          <label className="text-xs font-bold text-muted-foreground dark:text-muted-foreground uppercase flex items-center gap-1.5">
             <Activity className="h-3 w-3" /> Status
           </label>
           <select
             value={filters.status}
             onChange={(e) => onFilterChange("status", e.target.value)}
-            className="w-full bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent transition-all"
+            className="w-full bg-white dark:bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm text-foreground dark:text-foreground outline-none focus:ring-2 focus:ring-accent transition-all"
           >
             {statuses.map(status => (
               <option key={status} value={status === "All Statuses" ? "all" : status.toLowerCase()}>

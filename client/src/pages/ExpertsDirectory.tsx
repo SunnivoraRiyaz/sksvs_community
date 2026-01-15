@@ -149,7 +149,7 @@ const experts: Expert[] = [
   {
     id: "4",
     personal: {
-      fullName: "Imran Shahzad Sunnivora",
+      fullName: "Dr. xImran Shahzad Sunnivora",
       identity: "Dental Surgeon + Hafiz_Ae_Qur'an",
       gender: "Male",
       maritalStatus: "Married",
