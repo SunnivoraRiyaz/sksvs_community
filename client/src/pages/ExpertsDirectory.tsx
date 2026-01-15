@@ -1,11 +1,27 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { User, GraduationCap, Briefcase, Star, Phone, Mail, MapPin, Clock, Droplet, ChevronLeft, ChevronRight } from "lucide-react";
+import { 
+  User, 
+  GraduationCap, 
+  Briefcase, 
+  Star, 
+  Phone, 
+  Mail, 
+  MapPin, 
+  Clock, 
+  Droplet, 
+  ChevronLeft, 
+  ChevronRight,
+  Search,
+  Calendar,
+  Tag,
+  Activity,
+  Droplets
+} from "lucide-react";
 import { useLanguage } from "@/lib/language";
 
 interface Expert {
@@ -480,78 +496,104 @@ export default function ExpertsDirectory() {
         </div>
       </section>
 
-      <section className="py-8 bg-white/90 dark:bg-card/90 backdrop-blur-md border-b border-border sticky top-0 lg:top-16 z-40 shadow-sm transition-all">
+      <section className="py-12 lg:py-16 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger data-testid="filter-category">
-                <SelectValue placeholder="Expertise Category" />
-              </SelectTrigger>
-              <SelectContent>
-                {categories.map((cat) => (
-                  <SelectItem key={cat} value={cat}>{cat === "All" ? "All Categories" : cat}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={cityFilter} onValueChange={setCityFilter}>
-              <SelectTrigger data-testid="filter-city">
-                <SelectValue placeholder="City" />
-              </SelectTrigger>
-              <SelectContent>
-                {cities.map((city) => (
-                  <SelectItem key={city} value={city}>{city === "All" ? "All Cities" : city}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={bloodGroupFilter} onValueChange={setBloodGroupFilter}>
-              <SelectTrigger data-testid="filter-blood-group">
-                <SelectValue placeholder="Blood Group" />
-              </SelectTrigger>
-              <SelectContent>
-                {bloodGroups.map((bg) => (
-                  <SelectItem key={bg} value={bg}>{bg === "All" ? "All Blood Groups" : bg}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={genderFilter} onValueChange={setGenderFilter}>
-              <SelectTrigger data-testid="filter-gender">
-                <SelectValue placeholder="Gender" />
-              </SelectTrigger>
-              <SelectContent>
-                {genders.map((g) => (
-                  <SelectItem key={g} value={g}>{g === "All" ? "All Genders" : g}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="mt-4 flex flex-col md:flex-row gap-4">
-            <div className="relative flex-1">
+          
+          {/* SEARCH & FILTER SECTION (STABLE) */}
+          <div className="rounded-2xl p-6 mb-10 shadow-navy border border-accent/20 bg-white dark:bg-card">
+            {/* Search */}
+            <div className="relative mb-6">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-accent" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by name, profession, expertise, city..."
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                className="w-full pl-11 pr-4 py-3 bg-white dark:bg-primary border border-accent/30 rounded-md text-sm text-foreground focus:ring-2 focus:ring-accent outline-none placeholder:text-muted-foreground"
               />
             </div>
-            <Button
-              variant="outline"
-              onClick={resetFilters}
-              className="h-12 px-8 rounded-xl font-bold border-primary/20 hover:bg-primary/5 hover:text-primary transition-all flex items-center gap-2 whitespace-nowrap"
-            >
-              <Droplet className="h-4 w-4 rotate-180" />
-              {t("Reset Filters", "ફિલ્ટર્સ રીસેટ કરો")}
-            </Button>
-          </div>
-        </div>
-      </section>
 
-      <section className="py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-muted-foreground mb-6">
+            {/* Filters Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {/* Category Filter */}
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1.5 tracking-wider">
+                  <Tag className="h-3 w-3" /> Expertise
+                </label>
+                <select
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="w-full bg-white dark:bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm text-foreground outline-none focus:ring-2 focus:ring-accent transition-all"
+                >
+                  {categories.map(cat => (
+                    <option key={cat} value={cat}>{cat === "All" ? "All Categories" : cat}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* City Filter */}
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1.5 tracking-wider">
+                  <MapPin className="h-3 w-3" /> City
+                </label>
+                <select
+                  value={cityFilter}
+                  onChange={(e) => setCityFilter(e.target.value)}
+                  className="w-full bg-white dark:bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm text-foreground outline-none focus:ring-2 focus:ring-accent transition-all"
+                >
+                  {cities.map(city => (
+                    <option key={city} value={city}>{city === "All" ? "All Cities" : city}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Blood Group Filter */}
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1.5 tracking-wider">
+                  <Droplets className="h-3 w-3 text-red-500" /> Blood Group
+                </label>
+                <select
+                  value={bloodGroupFilter}
+                  onChange={(e) => setBloodGroupFilter(e.target.value)}
+                  className="w-full bg-white dark:bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm text-foreground outline-none focus:ring-2 focus:ring-accent transition-all"
+                >
+                  {bloodGroups.map(bg => (
+                    <option key={bg} value={bg}>{bg === "All" ? "All Blood Groups" : bg}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Gender Filter */}
+              <div className="space-y-2">
+                <label className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1.5 tracking-wider">
+                  <User className="h-3 w-3" /> Gender
+                </label>
+                <select
+                  value={genderFilter}
+                  onChange={(e) => setGenderFilter(e.target.value)}
+                  className="w-full bg-white dark:bg-primary border border-accent/30 rounded-md px-3 py-2 text-sm text-foreground outline-none focus:ring-2 focus:ring-accent transition-all"
+                >
+                  {genders.map(g => (
+                    <option key={g} value={g}>{g === "All" ? "All Genders" : g}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Reset Button */}
+              <div className="flex items-end">
+                <Button
+                  variant="outline"
+                  onClick={resetFilters}
+                  className="w-full h-[38px] rounded-md font-bold border-accent/30 text-accent hover:bg-accent hover:text-white transition-all flex items-center justify-center gap-2"
+                >
+                  <Droplet className="h-4 w-4 rotate-180" />
+                  {t("Reset", "રીસેટ")}
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-muted-foreground mb-6 font-bold">
             Showing {filteredExperts.length} Profile{filteredExperts.length !== 1 ? "s" : ""}
           </p>
 
