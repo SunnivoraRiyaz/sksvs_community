@@ -10,6 +10,8 @@ import {
   Users,
   Heart,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 import { AnnouncementsStats } from "@/components/announcements/AnnouncementsStats";
@@ -81,6 +83,25 @@ const announcements: Announcement[] = [
     hasAttachment: false,
     icon: Heart,
   },
+  {
+    id: "6",
+    title: "New Community Library Opening",
+    date: "December 20, 2025",
+    category: "event",
+    description: "Join us for the inauguration of the new SKSVS Community Library featuring educational resources.",
+    hasAttachment: false,
+    icon: BookOpen,
+  },
+  {
+    id: "7",
+    title: "Quarterly Newsletter - Winter 2025",
+    date: "December 15, 2025",
+    category: "circular",
+    description: "The latest edition of our community newsletter is now available for download.",
+    hasAttachment: true,
+    attachmentType: "pdf",
+    icon: Megaphone,
+  },
 ];
 
 const categoryColors = {
@@ -100,6 +121,8 @@ export default function Announcements() {
 
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
 
   const filteredAnnouncements = announcements.filter((item) => {
     const categoryMatch =
@@ -111,6 +134,15 @@ export default function Announcements() {
 
     return categoryMatch && searchMatch;
   });
+
+  const totalPages = Math.ceil(filteredAnnouncements.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedAnnouncements = filteredAnnouncements.slice(startIndex, startIndex + itemsPerPage);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const statsData = {
     total: announcements.length,
@@ -151,7 +183,7 @@ export default function Announcements() {
           />
 
           <div className="space-y-6">
-            {filteredAnnouncements.map((item) => {
+            {paginatedAnnouncements.map((item) => {
               const Icon = item.icon;
               return (
                 <Card key={item.id} className="shadow-md overflow-hidden">
@@ -181,6 +213,47 @@ export default function Announcements() {
               );
             })}
           </div>
+
+          {filteredAnnouncements.length > itemsPerPage && (
+            <div className="mt-12 flex justify-center items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="rounded-xl border-primary/20"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              
+              <div className="flex items-center gap-1 mx-4">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <Button
+                    key={page}
+                    variant={currentPage === page ? "default" : "outline"}
+                    onClick={() => handlePageChange(page)}
+                    className={`w-10 h-10 rounded-xl font-bold ${
+                      currentPage === page 
+                        ? "bg-primary text-white shadow-lg shadow-primary/30" 
+                        : "border-primary/20 text-muted-foreground hover:text-primary hover:bg-primary/5"
+                    }`}
+                  >
+                    {page}
+                  </Button>
+                ))}
+              </div>
+
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="rounded-xl border-primary/20"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
+          )}
 
         </div>
       </section>

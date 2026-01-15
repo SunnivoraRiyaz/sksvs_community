@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Calendar, MapPin, Download, FileText, CheckCircle, Target } from "lucide-react";
+import { Calendar, MapPin, Download, FileText, CheckCircle, Target, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 
 interface MeetingReport {
@@ -117,10 +118,40 @@ const meetings: MeetingReport[] = [
     ],
     hasAttachment: true,
   },
+  {
+    id: "6",
+    title: "Community Youth Connect",
+    date: "August 15, 2024",
+    venue: "Vora Hall, Aurangabad",
+    agenda: [
+      "Introduction to youth development programs",
+      "Career counseling session feedback",
+      "Planning for sports event 2025",
+    ],
+    summary: "An interactive session with over 50 youth members from the community. Discussions focused on professional development and community engagement through sports and networking.",
+    decisions: [
+      "Annual youth festival approved for next summer",
+      "Mentorship platform for students to be created",
+      "Local study groups initiated for competitive exams",
+    ],
+    hasAttachment: false,
+  },
 ];
 
 export default function MeetingReports() {
   const { t } = useLanguage();
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
+
+  const totalPages = Math.ceil(meetings.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedMeetings = meetings.slice(startIndex, startIndex + itemsPerPage);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <Layout>
       <section className="relative overflow-hidden">
@@ -144,7 +175,7 @@ export default function MeetingReports() {
       <section className="py-12 lg:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-6">
-            {meetings.map((meeting) => (
+            {paginatedMeetings.map((meeting) => (
               <Card 
                 key={meeting.id} 
                 className="border-0 shadow-lg overflow-hidden"
@@ -242,6 +273,47 @@ export default function MeetingReports() {
               </Card>
             ))}
           </div>
+
+          {meetings.length > itemsPerPage && (
+            <div className="mt-12 flex justify-center items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="rounded-xl border-primary/20"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </Button>
+              
+              <div className="flex items-center gap-1 mx-4">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <Button
+                    key={page}
+                    variant={currentPage === page ? "default" : "outline"}
+                    onClick={() => handlePageChange(page)}
+                    className={`w-10 h-10 rounded-xl font-bold ${
+                      currentPage === page 
+                        ? "bg-primary text-white shadow-lg shadow-primary/30" 
+                        : "border-primary/20 text-muted-foreground hover:text-primary hover:bg-primary/5"
+                    }`}
+                  >
+                    {page}
+                  </Button>
+                ))}
+              </div>
+
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="rounded-xl border-primary/20"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </Button>
+            </div>
+          )}
         </div>
       </section>
     </Layout>
