@@ -8,18 +8,19 @@ import youthEmpowermentImg from "@assets/youth_1768409329123.png";
 import logoImg from "@assets/SKSVS_logo_updated_1768226448715.png";
 import heroImg from "@assets/community_1768404982222.jpg";
 import { useLanguage } from "@/lib/language";
+import { SidebarGroupLabel } from "@/components/ui/sidebar";
 
 const stats = [
-  { icon: Users, value: "800+", label: "Professionals" },
-  { icon: MapPin, value: "8+", label: "Cities Covered" },
-  { icon: Briefcase, value: "12+", label: "Expertise Categories" },
-  { icon: Award, value: "5+", label: "Years of Service" },
+  { icon: Users, value: "800+", label: "Professionals", guLabel: "વ્યાવસાયિકો"},
+  { icon: MapPin, value: "8+", label: "Cities Covered", guLabel: "શહેરો"},
+  { icon: Briefcase, value: "12+", label: "Expertise Categories", guLabel: "નિષ્ણાત ક્ષેત્રો"},
+  { icon: Award, value: "5+", label: "Years of Service", guLabel: "સેવા ના વર્ષોા"},
 ];
 
 const activityGrid = [
   {
     title: "Community Gatherings",
-    guTitle: "સમુદાય મેળાવડા",
+    guTitle: "સમાજ ની મિટિંગો",
     image: communityGatheringsImg,
     size: "col-span-2 row-span-2",
   },
@@ -163,12 +164,21 @@ export default function Home() {
           <div className="bg-white dark:bg-black/40 backdrop-blur-2xl rounded-[40px] shadow-2xl border border-white/20 dark:border-white/10 overflow-hidden">
             <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-primary/5 dark:divide-white/5">
               {stats.map((stat, index) => (
-                <div key={index} className="p-10 text-center hover:bg-primary/5 dark:hover:bg-white/5 transition-colors group">
+                <div
+                  key={index}
+                  className="p-10 text-center hover:bg-primary/5 dark:hover:bg-white/5 transition-colors group"
+                >
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/5 mb-6">
                     <stat.icon className="h-8 w-8 text-primary" />
                   </div>
-                  <div className="text-5xl font-bold text-foreground mb-2 tracking-tighter">{stat.value}</div>
-                  <div className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">{t(stat.label, stat.label)}</div>
+
+                  <div className="text-5xl font-bold text-foreground mb-2 tracking-tighter">
+                    {stat.value}
+                  </div>
+
+                  <div className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                    {t(stat.label, stat.guLabel)}
+                  </div>
                 </div>
               ))}
             </div>
@@ -227,7 +237,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-24">
             <h2 className="font-serif text-5xl lg:text-6xl font-bold text-white mb-8">
-              {t("Our Pillars of Success", "સફળતાના અમારા સ્તંભો")}
+              {t("Our Pillars of Success", " અમારા સફળતાના સ્તંભો")}
             </h2>
             <div className="h-1.5 w-32 bg-accent mx-auto mb-10 rounded-full" />
           </div>

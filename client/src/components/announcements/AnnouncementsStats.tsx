@@ -1,4 +1,5 @@
 import { Megaphone, Calendar, FileText, Paperclip } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 
 interface AnnouncementsStatsProps {
   total: number;
@@ -13,30 +14,32 @@ export const AnnouncementsStats = ({
   circulars,
   attachments,
 }: AnnouncementsStatsProps) => {
+  const { t } = useLanguage();
+
   const stats = [
     {
-      label: "Total Announcements",
+      label: { en: "Total Announcements", gu: "કુલ જાહેરાતો" },
       value: total,
       icon: Megaphone,
       bg: "bg-primary/10",
       iconColor: "text-primary",
     },
     {
-      label: "Events",
+      label: { en: "Events", gu: "કાર્યક્રમો" },
       value: events,
       icon: Calendar,
       bg: "bg-chart-3/10",
       iconColor: "text-chart-3",
     },
     {
-      label: "Circulars",
+      label: { en: "Circulars", gu: "પરિપત્રો" },
       value: circulars,
       icon: FileText,
       bg: "bg-accent/20",
       iconColor: "text-accent-foreground",
     },
     {
-      label: "Attachments",
+      label: { en: "Attachments", gu: "જોડાયેલ દસ્તાવેજો" },
       value: attachments,
       icon: Paperclip,
       bg: "bg-primary/10",
@@ -56,11 +59,13 @@ export const AnnouncementsStats = ({
             <div className={`w-12 h-12 ${stat.bg} rounded-lg flex items-center justify-center mb-3`}>
               <Icon className={`h-6 w-6 ${stat.iconColor}`} />
             </div>
+
             <p className="text-3xl font-headline font-bold text-foreground mb-1">
               {stat.value}
             </p>
+
             <p className="text-sm text-muted-foreground font-body">
-              {stat.label}
+              {t(stat.label.en, stat.label.gu)}
             </p>
           </div>
         );

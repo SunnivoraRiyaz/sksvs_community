@@ -2,38 +2,142 @@
 
 import { useState } from "react";
 import { MapPin, Globe } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 
 interface City {
   name: string;
+  guName: string;
   members: number;
   coordinates: { lat: number; lng: number };
   state: string;
+  guState: string;
 }
 
 interface GeographicalPresenceProps {
   className?: string;
 }
 
-export const GeographicalPresence = ({ className = "" }: GeographicalPresenceProps) => {
+export const GeographicalPresence = ({
+  className = "",
+}: GeographicalPresenceProps) => {
+  const { t } = useLanguage();
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
 
   const cities: City[] = [
-    { name: "Junagadh", members: 420, state: "Gujarat", coordinates: { lat: 21.5222, lng: 70.4579 } },
-    { name: "Jetpur", members: 310, state: "Gujarat", coordinates: { lat: 21.7548, lng: 70.6231 } },
-    { name: "Veraval", members: 520, state: "Gujarat", coordinates: { lat: 20.9159, lng: 70.3629 } },
-    { name: "Una", members: 260, state: "Gujarat", coordinates: { lat: 20.8232, lng: 71.0379 } },
-    { name: "Diu", members: 120, state: "Gujarat", coordinates: { lat: 20.7141, lng: 70.9879 } },
-    { name: "Delwada", members: 90, state: "Gujarat", coordinates: { lat: 20.7831, lng: 70.9895 } },
-    { name: "Mangrol", members: 230, state: "Gujarat", coordinates: { lat: 21.1220, lng: 70.1149 } },
-    { name: "Prabhas Patan", members: 180, state: "Gujarat", coordinates: { lat: 20.8890, lng: 70.4010 } },
-    { name: "Surat", members: 600, state: "Gujarat", coordinates: { lat: 21.1702, lng: 72.8311 } },
-    { name: "Ahmedabad", members: 750, state: "Gujarat", coordinates: { lat: 23.0225, lng: 72.5714 } },
-    { name: "Himmatnagar", members: 140, state: "Gujarat", coordinates: { lat: 23.5989, lng: 72.9666 } },
-    { name: "Surendranagar", members: 200, state: "Gujarat", coordinates: { lat: 22.7271, lng: 71.6486 } },
-    { name: "Vanakbara", members: 60, state: "Gujarat", coordinates: { lat: 20.7667, lng: 71.0000 } },
+    {
+      name: "Junagadh",
+      guName: "જૂનાગઢ",
+      members: 420,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 21.5222, lng: 70.4579 },
+    },
+    {
+      name: "Jetpur",
+      guName: "જેતપુર",
+      members: 310,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 21.7548, lng: 70.6231 },
+    },
+    {
+      name: "Veraval",
+      guName: "વેરાવળ",
+      members: 520,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 20.9159, lng: 70.3629 },
+    },
+    {
+      name: "Una",
+      guName: "ઉના",
+      members: 260,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 20.8232, lng: 71.0379 },
+    },
+    {
+      name: "Diu",
+      guName: "દિયુ",
+      members: 120,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 20.7141, lng: 70.9879 },
+    },
+    {
+      name: "Delwada",
+      guName: "દેલવાડા",
+      members: 90,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 20.7831, lng: 70.9895 },
+    },
+    {
+      name: "Mangrol",
+      guName: "માંગરોળ",
+      members: 230,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 21.1220, lng: 70.1149 },
+    },
+    {
+      name: "Prabhas Patan",
+      guName: "પ્રભાસ પાટણ",
+      members: 180,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 20.8890, lng: 70.4010 },
+    },
+    {
+      name: "Surat",
+      guName: "સુરત",
+      members: 600,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 21.1702, lng: 72.8311 },
+    },
+    {
+      name: "Ahmedabad",
+      guName: "અમદાવાદ",
+      members: 750,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 23.0225, lng: 72.5714 },
+    },
+    {
+      name: "Himmatnagar",
+      guName: "હિંમતનગર",
+      members: 140,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 23.5989, lng: 72.9666 },
+    },
+    {
+      name: "Surendranagar",
+      guName: "સુરેન્દ્રનગર",
+      members: 200,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 22.7271, lng: 71.6486 },
+    },
+    {
+      name: "Vanakbara",
+      guName: "વનકબારા",
+      members: 60,
+      state: "Gujarat",
+      guState: "ગુજરાત",
+      coordinates: { lat: 20.7667, lng: 71.0 },
+    },
 
     // Maharashtra exception
-    { name: "Aurangabad", members: 180, state: "Maharashtra", coordinates: { lat: 19.8762, lng: 75.3433 } },
+    {
+      name: "Aurangabad",
+      guName: "ઔરંગાબાદ",
+      members: 180,
+      state: "Maharashtra",
+      guState: "મહારાષ્ટ્ર",
+      coordinates: { lat: 19.8762, lng: 75.3433 },
+    },
   ];
 
   return (
@@ -43,13 +147,20 @@ export const GeographicalPresence = ({ className = "" }: GeographicalPresencePro
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-block px-4 py-2 bg-primary/10 rounded-full mb-4">
-            <p className="text-sm font-semibold text-primary">Gujarat-Centric Network</p>
+            <p className="text-sm font-semibold text-primary">
+              {t("Gujarat-Centric Network", "ગુજરાત કેન્દ્રિત નેટવર્ક")}
+            </p>
           </div>
+
           <h2 className="text-3xl lg:text-4xl font-serif font-bold mb-4">
-            Our Geographical Presence
+            {t("Our Geographical Presence", "અમારી ભૌગોલિક હાજરી")}
           </h2>
+
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Strong roots across Kathiyawad and Gujarat, with extended presence in Maharashtra.
+            {t(
+              "Strong roots across Kathiyawad and Gujarat, with extended presence in Maharashtra.",
+              "કાઠિયાવાડ અને ગુજરાતમાં મજબૂત પાયો, મહારાષ્ટ્રમાં વિસ્તૃત હાજરી સાથે"
+            )}
           </p>
         </div>
 
@@ -70,16 +181,24 @@ export const GeographicalPresence = ({ className = "" }: GeographicalPresencePro
                     <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
                       <MapPin className="h-6 w-6 text-primary-foreground" />
                     </div>
+
                     <div>
-                      <h3 className="text-lg font-semibold">{city.name}</h3>
+                      <h3 className="text-lg font-semibold">
+                        {t(city.name, city.guName)}
+                      </h3>
                       <p className="text-sm text-muted-foreground">
-                        {city.state}
+                        {t(city.state, city.guState)}
                       </p>
                     </div>
                   </div>
+
                   <div className="text-right">
-                    <p className="text-2xl font-bold text-primary">{city.members}+</p>
-                    <p className="text-xs text-muted-foreground">Members</p>
+                    <p className="text-2xl font-bold text-primary">
+                      {city.members}+
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {t("Members", "સભ્યો")}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -89,20 +208,31 @@ export const GeographicalPresence = ({ className = "" }: GeographicalPresencePro
             <div className="bg-gradient-to-br from-accent/20 to-accent/10 rounded-xl p-6 border border-accent/30">
               <div className="flex items-center gap-3 mb-3">
                 <Globe className="h-6 w-6 text-accent" />
-                <h4 className="text-lg font-semibold">Overall Reach</h4>
+                <h4 className="text-lg font-semibold">
+                  {t("Overall Reach", "કુલ પહોંચ")}
+                </h4>
               </div>
+
               <div className="grid grid-cols-3 gap-4">
                 <div>
                   <p className="text-2xl font-bold">14+</p>
-                  <p className="text-sm text-muted-foreground">Cities</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("Cities", "શહેરો")}
+                  </p>
                 </div>
+
                 <div>
                   <p className="text-2xl font-bold">1</p>
-                  <p className="text-sm text-muted-foreground">State Core</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("State Core", "રાજ્ય આધાર")}
+                  </p>
                 </div>
+
                 <div>
                   <p className="text-2xl font-bold">4K+</p>
-                  <p className="text-sm text-muted-foreground">Members</p>
+                  <p className="text-sm text-muted-foreground">
+                    {t("Members", "સભ્યો")}
+                  </p>
                 </div>
               </div>
             </div>
@@ -112,12 +242,15 @@ export const GeographicalPresence = ({ className = "" }: GeographicalPresencePro
           <div className="bg-card rounded-xl overflow-hidden shadow-lg sticky top-24">
             <div className="p-6 border-b">
               <h3 className="text-xl font-semibold">
-                {selectedCity ? selectedCity.name : "India Map"}
+                {selectedCity
+                  ? selectedCity.name
+                  : t("India Map", "ભારતનો નકશો")}
               </h3>
+
               <p className="text-sm text-muted-foreground">
                 {selectedCity
-                  ? `${selectedCity.members}+ members · ${selectedCity.state}`
-                  : "Select a city to view details"}
+                  ? `${selectedCity.members}+ ${t("members", "સભ્યો")} · ${selectedCity.state}`
+                  : t("Select a city to view details", "વિગત જોવા માટે શહેર પસંદ કરો")}
               </p>
             </div>
 

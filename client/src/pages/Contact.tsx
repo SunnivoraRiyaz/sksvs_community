@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Mail, Phone, MapPin, Clock, Send, Code, Github, Linkedin, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, Code, Github, Linkedin, MessageCircle, CodeXmlIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/lib/language";
 
@@ -14,40 +14,56 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email",
+    guTitle: "ઇમેલ",
     value: "info@sksvs.in",
+    guValue: "info@sksvs.in",
     description: "For general inquiries",
+    guDescription: "સામાન્ય પૂછપરછ માટે",
   },
   {
     icon: Phone,
     title: "Phone",
+    guTitle: "ફોન",
     value: "+91 98765 43210",
+    guValue: "+૯૧ ૯૮૭૬૫ ૪૩૨૧૦",
     description: "Sat-Sun, 10 AM - 10 PM",
+    guDescription: "શનિ–રવિ, સવારે ૧૦ થી રાત્રે ૧૦ વાગ્યા સુધી",
   },
   {
     icon: MessageCircle,
     title: "WhatsApp",
+    guTitle: "વોટ્સએપ",
     value: "+91 98765 12345",
+    guValue: "+૯૧ ૯૮૭૬૫ ૧૨૩૪૫",
     description: "SKSVS Official WhatsApp Number",
+    guDescription: "SKSVS નો અધિકૃત વોટ્સએપ નંબર",
   },
   {
-    icon: Clock,
-    title: "Office Hours",
-    value: "10:00 AM - 6:00 PM",
-    description: "Monday to Saturday",
+    icon: CodeXmlIcon,
+    title: "Website Current Status",
+    guTitle: "વેબસાઇટની હાલની સ્થિતિ",
+    value: "Under Development",
+    guValue: "વિકાસ પ્રક્રિયામાં",
+    description: "-----",
+    guDescription: "-----",
   },
 ];
 
 const developers = [
   {
     name: "Riyaz Sunnivora",
+    guName: "રિયાઝ સુન્નીવોરા",
     role: "Web Developer",
+    guRole: "વેબ ડેવલપર",
     email: "riyaz786@sksvs.com",
     github: "riyazsunnivora",
     linkedin: "sunnivorariyaz",
   },
   {
     name: "Mahir Sodagar",
+    guName: "માહિર સોદાગર",
     role: "MERN Stack Developer",
+    guRole: "મર્ન સ્ટેક ડેવલપર",
     email: "mahir786@sksvs.com",
     github: "sodagar_mahir",
     linkedin: "mahirvora",
@@ -88,7 +104,7 @@ export default function Contact() {
             </h1>
             <div className="h-1.5 w-24 bg-accent mx-auto mb-6 rounded-full shadow-lg" />
             <p className="text-xl text-white/90 leading-relaxed">
-              {t("Have questions or feedback? We'd love to hear from you. Reach out through any of the channels below.", "પ્રશ્નો અથવા પ્રતિસાદ છે? અમને તમારી પાસેથી સાંભળવું ગમશે. નીચેના કોઈપણ ચેનલ દ્વારા સંપર્ક કરો.")}
+              {t("Have questions or feedback? We'd love to hear from you. Reach out through any of the channels below.", "પ્રશ્નો અથવા રજૂઆત છે? તમારા બધા જ સૂચનો આવકાર્ય છે. નીચેના કોઈપણ માધ્યમ દ્વારા સંપર્ક કરો.")}
             </p>
           </div>
         </div>
@@ -103,9 +119,13 @@ export default function Contact() {
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
                     <item.icon className="h-6 w-6 text-primary" />
                   </div>
-                  <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
-                  <p className="text-primary font-medium">{item.value}</p>
-                  <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
+                  <h3 className="font-semibold text-foreground mb-1">
+                    {t(item.title, item.guTitle)}
+                  </h3>
+                  <p className="text-primary font-medium">{t(item.value, item.guValue)}</p>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {t(item.description, item.guDescription)}
+                  </p>
                 </CardContent>
               </Card>
             ))}
@@ -115,29 +135,38 @@ export default function Contact() {
             <Card className="border-0 shadow-lg">
               <CardContent className="p-6 sm:p-8">
                 <h2 className="font-serif text-2xl font-bold text-foreground mb-6">
-                  Send us a Message
+                   {t("Send us a Message", "અમને સંદેશો મોકલો")}
                 </h2>
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="name">Full Name</Label>
+                      <Label htmlFor="name">
+                        {t("Full Name", "પૂરું નામ")}
+                      </Label>
                       <Input
                         id="name"
-                        placeholder="Your name"
+                        placeholder={t("Your name", "તમારું નામ")}
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
                         required
                         data-testid="input-name"
                       />
                     </div>
+
                     <div className="space-y-2">
-                      <Label htmlFor="email">Email Address</Label>
+                      <Label htmlFor="email">
+                        {t("Email Address", "ઇ-મેલ એડ્રેસ")}
+                      </Label>
                       <Input
                         id="email"
                         type="email"
                         placeholder="your@email.com"
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
                         required
                         data-testid="input-email"
                       />
@@ -146,54 +175,85 @@ export default function Contact() {
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="phone">Phone Number</Label>
+                      <Label htmlFor="phone">
+                        {t("Phone Number", "ફોન નંબર")}
+                      </Label>
                       <Input
                         id="phone"
                         placeholder="+91 98765 43210"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
                         data-testid="input-phone"
                       />
                     </div>
+
                     <div className="space-y-2">
-                      <Label htmlFor="subject">Subject</Label>
+                      <Label htmlFor="subject">
+                        {t("Subject", "વિષય")}
+                      </Label>
                       <Select
                         value={formData.subject}
-                        onValueChange={(value) => setFormData({ ...formData, subject: value })}
+                        onValueChange={(value) =>
+                          setFormData({ ...formData, subject: value })
+                        }
                       >
                         <SelectTrigger id="subject" data-testid="select-subject">
-                          <SelectValue placeholder="Select subject" />
+                          <SelectValue placeholder={t("Select subject", "વિષય પસંદ કરો")} />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="general">General Inquiry</SelectItem>
-                          <SelectItem value="membership">Membership</SelectItem>
-                          <SelectItem value="scholarship">Scholarship</SelectItem>
-                          <SelectItem value="event">Event Related</SelectItem>
-                          <SelectItem value="feedback">Feedback</SelectItem>
-                          <SelectItem value="complaint">Complaint</SelectItem>
+                          <SelectItem value="general">
+                            {t("General Inquiry", "સામાન્ય પૂછપરછ")}
+                          </SelectItem>
+                          <SelectItem value="membership">
+                            {t("Membership", "સભ્યતા")}
+                          </SelectItem>
+                          <SelectItem value="scholarship">
+                            {t("Scholarship", "શિષ્યવૃત્તિ")}
+                          </SelectItem>
+                          <SelectItem value="event">
+                            {t("Event Related", "કાર્યક્રમ સંબંધિત")}
+                          </SelectItem>
+                          <SelectItem value="feedback">
+                            {t("Feedback", "પ્રતિસાદ")}
+                          </SelectItem>
+                          <SelectItem value="complaint">
+                            {t("Complaint", "ફરિયાદ")}
+                          </SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
+                    <Label htmlFor="message">
+                      {t("Message", "સંદેશ")}
+                    </Label>
                     <Textarea
                       id="message"
-                      placeholder="Write your message here..."
+                      placeholder={t("Write your message here...", "અહીં તમારો સંદેશ લખો...")}
                       rows={5}
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
                       required
                       data-testid="textarea-message"
                     />
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full gap-2" data-testid="button-submit">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full gap-2"
+                    data-testid="button-submit"
+                  >
                     <Send className="h-4 w-4" />
-                    Send Message
+                    {t("Send Message", "સંદેશ મોકલો")}
                   </Button>
                 </form>
+
               </CardContent>
             </Card>
 
@@ -202,10 +262,10 @@ export default function Contact() {
                 <div className="bg-gradient-to-r from-primary to-primary/80 p-6">
                   <h2 className="font-serif text-2xl font-bold text-white flex items-center gap-2">
                     <Code className="h-6 w-6" />
-                    Developers
+                     {t("Developers", "વિકાસકર્તાઓ")}
                   </h2>
                   <p className="text-white/80 text-sm mt-1">
-                    The team behind this community portal
+                    {t("The team behind this community portal", "આ કોમ્યુનિટી પોર્ટલ ની વિકાસકર્તા ટીમ")}
                   </p>
                 </div>
                 <CardContent className="p-6">
@@ -222,8 +282,8 @@ export default function Contact() {
                           </span>
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-foreground">{dev.name}</h3>
-                          <p className="text-sm text-muted-foreground mb-2">{dev.role}</p>
+                          <h3 className="font-semibold text-foreground">{t(dev.name, dev.guName)}</h3>
+                          <p className="text-sm text-muted-foreground mb-2">{t(dev.role, dev.guRole)}</p>
                           <div className="flex flex-wrap gap-3">
                             <a 
                               href={`mailto:${dev.email}`}
@@ -257,10 +317,10 @@ export default function Contact() {
               <Card className="border-0 shadow-lg bg-muted/50">
                 <CardContent className="p-6">
                   <h3 className="font-serif text-lg font-semibold text-foreground mb-3">
-                    Response Time
+                     {t("Response Time", "પ્રતિક્રિયા માં લાગતો સમય")}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    We typically respond to all inquiries within 24-48 hours during business days. For urgent matters, please call us directly during office hours.
+                     {t("We typically respond to all inquiries within 24-48 hours during business days. For urgent matters, please call us directly during day hours.", "અમે સામાન્ય રીતે કામકાજના દિવસોમાં 24-48 કલાકની અંદર બધી પૂછપરછનો જવાબ આપીએ છીએ. તાત્કાલિક બાબતો માટે, કૃપા કરીને દિવસ દરમિયાન સીધો અમારો સંપર્ક કરો.")}
                   </p>
                 </CardContent>
               </Card>

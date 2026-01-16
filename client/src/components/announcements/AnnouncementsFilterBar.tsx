@@ -1,6 +1,7 @@
 'use client';
 
 import { Search, Megaphone, Calendar, FileText } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 
 interface AnnouncementsFilterBarProps {
   selectedCategory: string;
@@ -15,11 +16,29 @@ export const AnnouncementsFilterBar = ({
   onCategoryChange,
   onSearchChange,
 }: AnnouncementsFilterBarProps) => {
+  const { t } = useLanguage();
+
   const categories = [
-    { value: "all", label: "All", icon: Megaphone },
-    { value: "announcement", label: "Announcements", icon: Megaphone },
-    { value: "event", label: "Events", icon: Calendar },
-    { value: "circular", label: "Circulars", icon: FileText },
+    {
+      value: "all",
+      label: { en: "All", gu: "બધું" },
+      icon: Megaphone,
+    },
+    {
+      value: "announcement",
+      label: { en: "Announcements", gu: "જાહેરાતો" },
+      icon: Megaphone,
+    },
+    {
+      value: "event",
+      label: { en: "Events", gu: "કાર્યક્રમો" },
+      icon: Calendar,
+    },
+    {
+      value: "circular",
+      label: { en: "Circulars", gu: "પરિપત્રો" },
+      icon: FileText,
+    },
   ];
 
   return (
@@ -31,7 +50,7 @@ export const AnnouncementsFilterBar = ({
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search announcements..."
+          placeholder={t("Search announcements...", "જાહેરાતો શોધો...")}
           className="w-full pl-11 pr-4 py-3 bg-white dark:bg-primary border border-accent/30 rounded-md text-sm text-foreground focus:ring-2 focus:ring-accent outline-none placeholder:text-muted-foreground"
         />
       </div>
@@ -53,7 +72,7 @@ export const AnnouncementsFilterBar = ({
               }`}
             >
               <Icon className="h-4 w-4" />
-              {cat.label}
+              {t(cat.label.en, cat.label.gu)}
             </button>
           );
         })}
