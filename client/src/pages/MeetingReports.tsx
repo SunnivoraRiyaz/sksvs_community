@@ -773,6 +773,10 @@ export default function MeetingReports() {
                               <MapPin className="h-4 w-4" />
                               {t(meeting.venue.en, meeting.venue.gu)}
                             </div>
+                            <div className="flex items-center gap-1.5 text-accent-foreground font-bold">
+                              <User className="h-4 w-4" />
+                              {t("Attendance", "હાજરી")}: {meeting.attendance}
+                            </div>
                           </div>
                         </div>
                       </div>
